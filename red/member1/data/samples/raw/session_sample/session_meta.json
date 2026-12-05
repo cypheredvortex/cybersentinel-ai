@@ -1,0 +1,21 @@
+{
+  "session_id": "session_sample",
+  "lab_version": "1.0.0",
+  "seed": 7,
+  "reps": 1,
+  "approved_by": "project owner (chat approval 2026-12-05)",
+  "started_utc": "2026-12-05T13:10:42.885915Z",
+  "ended_utc": "2026-12-05T13:11:11.372306Z",
+  "packets_captured": 2394,
+  "kernel_packets_seen": 4788,
+  "kernel_packet_drops": 0,
+  "expected_flows_from_client_attempts": 799,
+  "runs": 12,
+  "capture_method": "python AF_PACKET on lo, outgoing frames only, headers truncated to 80 bytes",
+  "informational_eth0_tx_delta_bytes": 0,
+  "informational_note": "eth0 delta includes unrelated sandbox traffic; it is not a pass/fail isolation test",
+  "files": {
+    "capture.pcap": "6b7c37c287fe7aeea79b2438f55969cb4293ccfc2af416904c48eaa11f960705",
+    "target_app.log.jsonl": "ec517e6d423c7c4ad3a938f4610a8883b728b4dab7a14b76621bae0a04ea78a7"
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cybersentinel-ai/event_schema",
+  "title": "CyberSentinel AI observation event",
+  "x-schema_version": "1.0.0",
+  "description": "One row per observed event. Ground truth (scenario_reference, labels) is deliberately NOT part of this schema; see ground_truth_schema_v1.0.0.json.",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "x-description": "Stable deterministic event identifier (sha1 of content + occurrence index)",
+      "x-unit": "none",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "pattern ^evt_[0-9a-f]{16}$",
+      "x-justification": "Join key for ground truth, dashboard and replay",
+      "x-model_feature": false,
+      "pattern": "^evt_[0-9a-f]{16}$"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "x-description": "Event start time, UTC, ISO-8601 with microseconds and Z suffix",
+      "x-unit": "UTC datetime",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing; record quarantined if unparseable",
+      "x-validation": "regex ^YYYY-MM-DDTHH:MM:SS.ffffffZ$",
+      "x-justification": "Needed for ordering and windowing; flow start time for flows",
+      "x-model_feature": false,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+    },
+    "source_address": {
+      "type": "string",
+      "x-description": "IPv4 address of the connection initiator (client)",
+      "x-unit": "IPv4",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "valid IPv4",
+      "x-justification": "Observed in packet headers and app log",
+      "x-model_feature": false,
+      "format": "ipv4"
+    },
+    "destination_address": {
+      "type": "string",
+      "x-description": "IPv4 address of the contacted host",
+      "x-unit": "IPv4",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "valid IPv4",
+      "x-justification": "Observed in packet headers and app log",
+      "x-model_feature": false,
+      "format": "ipv4"
+    },
+    "source_port": {
+      "type": "integer",
+      "x-description": "TCP source (ephemeral) port",
+      "x-unit": "port",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "0-65535",
+      "x-justification": "Observed; needed to correlate pcap flows with app events",
+      "x-model_feature": false,
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "destination_port": {
+      "type": "integer",
+      "x-description": "TCP destination port",
+      "x-unit": "port",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "0-65535",
+      "x-justification": "Observed; the key feature distinguishing sweeps from targeted use",
+      "x-model_feature": true,
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "protocol": {
+      "type": "string",
+      "x-description": "Transport protocol",
+      "x-unit": "none",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "enum [tcp]",
+      "x-justification": "Only TCP is generated/observed in this lab",
+      "x-model_feature": true,
+      "enum": [
+        "tcp"
+      ]
+    },
+    "event_type": {
+      "type": "string",
+      "x-description": "Kind of observation: network flow, authentication attempt, or HTTP request",
+      "x-unit": "none",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "enum",
+      "x-justification": "Separates network-level from application-level evidence",
+      "x-model_feature": true,
+      "enum": [
+        "tcp_flow",
+        "auth_attempt",
+        "http_request"
+      ]
+    },
+    "connection_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-description": "TCP flow outcome derived from flags: rejected (SYN answered by RST), established_closed (FIN seen), established_reset (RST after handshake), established_open (no FIN/RST captured), incomplete (SYN unanswered)",
+      "x-unit": "category",
+      "x-mandatory": false,
+      "x-missing_policy": "null for application events (not applicable)",
+      "x-validation": "enum or null; mandatory for tcp_flow",
+      "x-justification": "Observed from packet flags; core signal for port sweeps",
+      "x-model_feature": true,
+      "enum": [
+        "rejected",
+        "established_closed",
+        "established_reset",
+        "established_open",
+        "incomplete",
+        null
+      ]
+    },
+    "service": {
+      "type": "string",
+      "x-description": "Service name derived from the lab port map; 'unknown' if the port is not a configured service",
+      "x-unit": "category",
+      "x-mandatory": true,
+      "x-missing_policy": "'unknown' when not mapped (never null)",
+      "x-validation": "enum",
+      "x-justification": "Derived (not directly observed on closed ports); documented as lab port-map lookup",
+      "x-model_feature": true,
+      "enum": [
+        "http_sim",
+        "ssh_sim",
+        "ftp_sim",
+        "db_sim",
+        "unknown"
+      ]
+    },
+    "duration": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-description": "Seconds between first and last captured packet of the flow",
+      "x-unit": "seconds",
+      "x-mandatory": false,
+      "x-missing_policy": "null for application events",
+      "x-validation": "number >= 0; mandatory for tcp_flow",
+      "x-justification": "Observed from packet timestamps (software timestamps, microsecond resolution)",
+      "x-model_feature": true,
+      "minimum": 0
+    },
+    "packet_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-description": "Packets in the flow, both directions (outgoing loopback copy only)",
+      "x-unit": "packets",
+      "x-mandatory": false,
+      "x-missing_policy": "null for application events",
+      "x-validation": "integer >= 1; mandatory for tcp_flow",
+      "x-justification": "Observed from pcap",
+      "x-model_feature": true,
+      "minimum": 1
+    },
+    "byte_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-description": "TCP payload bytes in the flow, both directions (headers excluded)",
+      "x-unit": "bytes",
+      "x-mandatory": false,
+      "x-missing_policy": "null for application events",
+      "x-validation": "integer >= 0; mandatory for tcp_flow",
+      "x-justification": "Observed from pcap orig_len minus headers",
+      "x-model_feature": true,
+      "minimum": 0
+    },
+    "auth_result": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-description": "Outcome of an authentication attempt as logged by the target",
+      "x-unit": "category",
+      "x-mandatory": false,
+      "x-missing_policy": "null unless event_type == auth_attempt",
+      "x-validation": "enum or null; mandatory for auth_attempt",
+      "x-justification": "Observed in target application log",
+      "x-model_feature": true,
+      "enum": [
+        "success",
+        "failure",
+        null
+      ]
+    },
+    "http_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-description": "HTTP status code returned by the simulated web app",
+      "x-unit": "HTTP status",
+      "x-mandatory": false,
+      "x-missing_policy": "null unless the event comes from http_sim",
+      "x-validation": "integer 100-599 or null",
+      "x-justification": "Observed in target application log",
+      "x-model_feature": true,
+      "minimum": 100,
+      "maximum": 599
+    },
+    "collection_source": {
+      "type": "string",
+      "x-description": "Collector that produced the event",
+      "x-unit": "category",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-validation": "enum",
+      "x-justification": "Provenance",
+      "x-model_feature": false,
+      "enum": [
+        "pcap_lo",
+        "target_app_log"
+      ]
+    },
+    "is_duplicate": {
+      "type": "boolean",
+      "x-description": "True when an identical earlier event exists (flagged, never deleted)",
+      "x-unit": "none",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing; false by default",
+      "x-validation": "boolean",
+      "x-justification": "Duplicate handling without destroying evidence",
+      "x-model_feature": false
+    },
+    "duplicate_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-description": "event_id of the first identical event when is_duplicate is true",
+      "x-unit": "none",
+      "x-mandatory": false,
+      "x-missing_policy": "null when is_duplicate is false",
+      "x-validation": "evt_ pattern or null",
+      "x-justification": "Traceability",
+      "x-model_feature": false
+    }
+  },
+  "required": [
+    "event_id",
+    "timestamp_utc",
+    "source_address",
+    "destination_address",
+    "source_port",
+    "destination_port",
+    "protocol",
+    "event_type",
+    "service",
+    "collection_source",
+    "is_duplicate"
+  ],
+  "additionalProperties": false
+}

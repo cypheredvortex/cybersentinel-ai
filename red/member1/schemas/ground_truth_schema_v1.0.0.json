@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberSentinel AI ground truth label",
+  "x-schema_version": "1.0.0",
+  "description": "Per-event labels, joined to observations only by event_id. Never used as model input.",
+  "type": "object",
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "scenario_id": {
+      "enum": [
+        "S0_BENIGN",
+        "S1_RECON",
+        "S2_FAILED_AUTH"
+      ]
+    },
+    "scenario_reference": {
+      "type": "string",
+      "description": "scenario_id/variant"
+    },
+    "variant": {
+      "type": "string"
+    },
+    "label": {
+      "enum": [
+        "benign",
+        "reconnaissance",
+        "failed_authentication"
+      ]
+    },
+    "approved_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_id",
+    "run_id",
+    "scenario_id",
+    "scenario_reference",
+    "variant",
+    "label"
+  ],
+  "additionalProperties": false
+}

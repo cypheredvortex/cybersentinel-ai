@@ -1,0 +1,21 @@
+{
+  "lab_version": "1.0.0",
+  "description": "CyberSentinel AI - Red Team Member 1 loopback-only laboratory",
+  "authorized_network": "127.0.0.0/8",
+  "target_address": "127.0.0.1",
+  "capture_interface": "lo",
+  "authorized_port_range": [11000, 13999],
+  "max_connections_per_run": 600,
+  "services": {
+    "http_sim": {"port": 12080, "protocol": "tcp", "description": "Simulated web app (GET /, /items, /items/<n>, POST /login)"},
+    "ssh_sim":  {"port": 12222, "protocol": "tcp", "description": "Simulated login service, line protocol 'AUTH user pass'"},
+    "ftp_sim":  {"port": 12121, "protocol": "tcp", "description": "Banner-only simulated service"},
+    "db_sim":   {"port": 13306, "protocol": "tcp", "description": "Banner-only simulated service"}
+  },
+  "synthetic_identities": {
+    "valid_accounts": {"synth_user_01": "dummy-ok-01", "synth_user_02": "dummy-ok-02"},
+    "unknown_accounts": ["synth_guest_01", "synth_guest_02", "synth_guest_03", "synth_guest_04", "synth_guest_05", "synth_guest_06", "synth_guest_07", "synth_guest_08"],
+    "note": "All identities and passwords are synthetic dummies that exist only inside the simulator."
+  },
+  "service_idle_timeout_s": 2.0
+}

@@ -1,0 +1,18 @@
+{
+  "lab_version": "1.0.0",
+  "target_address": "127.0.0.1",
+  "network": {"name": "loopback", "cidr": "127.0.0.0/8", "capture_interface": "lo", "external_route": "none (all clients/servers bind or connect to 127.0.0.1 only)"},
+  "components": {
+    "target_service.py": "four simulated TCP services + JSONL application log",
+    "sniffer.py": "AF_PACKET loopback capture to libpcap file",
+    "scenarios/*": "three scenario modules (S0 baseline, S1 recon, S2 failed auth) using a scope-guarded client",
+    "run_lab.py": "orchestrator with approval gate and isolation pre-check",
+    "collection/*": "pcap + app-log parsers, flow assembly, normalization, validation, export"
+  },
+  "services": {
+    "http_sim": {"port": 12080, "protocol": "tcp"},
+    "ssh_sim": {"port": 12222, "protocol": "tcp"},
+    "ftp_sim": {"port": 12121, "protocol": "tcp"},
+    "db_sim": {"port": 13306, "protocol": "tcp"}
+  }
+}

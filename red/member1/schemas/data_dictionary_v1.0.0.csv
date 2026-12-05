@@ -1,0 +1,19 @@
+field,type,unit,description,mandatory,missing_value_policy,validation,justification,model_feature
+event_id,string,none,Stable deterministic event identifier (sha1 of content + occurrence index),True,never missing,pattern ^evt_[0-9a-f]{16}$,"Join key for ground truth, dashboard and replay",False
+timestamp_utc,string,UTC datetime,"Event start time, UTC, ISO-8601 with microseconds and Z suffix",True,never missing; record quarantined if unparseable,regex ^YYYY-MM-DDTHH:MM:SS.ffffffZ$,Needed for ordering and windowing; flow start time for flows,False
+source_address,string,IPv4,IPv4 address of the connection initiator (client),True,never missing,valid IPv4,Observed in packet headers and app log,False
+destination_address,string,IPv4,IPv4 address of the contacted host,True,never missing,valid IPv4,Observed in packet headers and app log,False
+source_port,integer,port,TCP source (ephemeral) port,True,never missing,0-65535,Observed; needed to correlate pcap flows with app events,False
+destination_port,integer,port,TCP destination port,True,never missing,0-65535,Observed; the key feature distinguishing sweeps from targeted use,True
+protocol,string,none,Transport protocol,True,never missing,enum [tcp],Only TCP is generated/observed in this lab,True
+event_type,string,none,"Kind of observation: network flow, authentication attempt, or HTTP request",True,never missing,enum,Separates network-level from application-level evidence,True
+connection_state,string/null,category,"TCP flow outcome derived from flags: rejected (SYN answered by RST), established_closed (FIN seen), established_reset (RST after handshake), established_open (no FIN/RST captured), incomplete (SYN unanswered)",False,null for application events (not applicable),enum or null; mandatory for tcp_flow,Observed from packet flags; core signal for port sweeps,True
+service,string,category,Service name derived from the lab port map; 'unknown' if the port is not a configured service,True,'unknown' when not mapped (never null),enum,Derived (not directly observed on closed ports); documented as lab port-map lookup,True
+duration,number/null,seconds,Seconds between first and last captured packet of the flow,False,null for application events,number >= 0; mandatory for tcp_flow,"Observed from packet timestamps (software timestamps, microsecond resolution)",True
+packet_count,integer/null,packets,"Packets in the flow, both directions (outgoing loopback copy only)",False,null for application events,integer >= 1; mandatory for tcp_flow,Observed from pcap,True
+byte_count,integer/null,bytes,"TCP payload bytes in the flow, both directions (headers excluded)",False,null for application events,integer >= 0; mandatory for tcp_flow,Observed from pcap orig_len minus headers,True
+auth_result,string/null,category,Outcome of an authentication attempt as logged by the target,False,null unless event_type == auth_attempt,enum or null; mandatory for auth_attempt,Observed in target application log,True
+http_status,integer/null,HTTP status,HTTP status code returned by the simulated web app,False,null unless the event comes from http_sim,integer 100-599 or null,Observed in target application log,True
+collection_source,string,category,Collector that produced the event,True,never missing,enum,Provenance,False
+is_duplicate,boolean,none,"True when an identical earlier event exists (flagged, never deleted)",True,never missing; false by default,boolean,Duplicate handling without destroying evidence,False
+duplicate_of,string/null,none,event_id of the first identical event when is_duplicate is true,False,null when is_duplicate is false,evt_ pattern or null,Traceability,False

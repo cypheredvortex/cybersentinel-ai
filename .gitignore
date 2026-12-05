@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# raw captures and generated sessions are not committed (regenerate); samples are kept
+red/member1/data/raw/*
+!red/member1/data/raw/.gitkeep
+*.pcap
+!red/member1/data/samples/raw/**/*.pcap
+.env
+*.key

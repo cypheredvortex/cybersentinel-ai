@@ -1,0 +1,46 @@
+{
+  "generated_utc": "2026-12-05T13:10:42Z",
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "target_in_loopback_network",
+      "passed": true,
+      "detail": "127.0.0.1 in 127.0.0.0/8"
+    },
+    {
+      "check": "scope_guard_rejects_external_and_out_of_range",
+      "passed": true,
+      "detail": "guard raised ScopeViolation for 8.8.8.8:53 and 127.0.0.1:22 (no packet sent)"
+    },
+    {
+      "check": "service_ports_in_authorized_range",
+      "passed": true,
+      "detail": "[12080, 12222, 12121, 13306] within 11000-13999"
+    },
+    {
+      "check": "ephemeral_range_disjoint_from_lab_range",
+      "passed": true,
+      "detail": "ephemeral 32768-60999 vs lab 11000-13999"
+    },
+    {
+      "check": "capture_interface_is_loopback",
+      "passed": true,
+      "detail": "lo"
+    },
+    {
+      "check": "packet_capture_available",
+      "passed": true,
+      "detail": "AF_PACKET socket opened"
+    },
+    {
+      "check": "services_bound_to_loopback_only",
+      "passed": true,
+      "detail": "binds={12080: '127.0.0.1', 12222: '127.0.0.1', 12121: '127.0.0.1', 13306: '127.0.0.1'}"
+    },
+    {
+      "check": "target_unreachable_via_non_loopback_interfaces",
+      "passed": true,
+      "detail": "reachable={'192.0.2.2:12080': False, '192.0.2.2:12222': False, '192.0.2.2:12121': False, '192.0.2.2:13306': False}"
+    }
+  ]
+}

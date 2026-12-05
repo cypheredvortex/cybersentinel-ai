@@ -1,0 +1,90 @@
+{
+  "catalogue_version": "1.0.0",
+  "approval_required": true,
+  "scenarios": [
+    {
+      "scenario_id": "S0_BENIGN",
+      "name": "Benign baseline activity",
+      "label": "benign",
+      "status": "approved-in-lab-only",
+      "variants": [
+        {
+          "variant": "web_browsing",
+          "scenario_reference": "S0_BENIGN/web_browsing",
+          "description": "page views of /, /items and /items/<n> with 50-300 ms think time"
+        },
+        {
+          "variant": "valid_login_session",
+          "scenario_reference": "S0_BENIGN/valid_login_session",
+          "description": "successful logins on http_sim and ssh_sim followed by page views"
+        },
+        {
+          "variant": "mixed_routine",
+          "scenario_reference": "S0_BENIGN/mixed_routine",
+          "description": "mix of page views, valid logins, one typo'd login and one 404"
+        },
+        {
+          "variant": "health_check",
+          "scenario_reference": "S0_BENIGN/health_check",
+          "description": "periodic connect+banner checks of each service, 100-200 ms apart"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S1_RECON",
+      "name": "Controlled network reconnaissance (TCP connect scan)",
+      "label": "reconnaissance",
+      "status": "approved-in-lab-only",
+      "variants": [
+        {
+          "variant": "narrow_sweep",
+          "scenario_reference": "S1_RECON/narrow_sweep",
+          "description": "sequential sweep of ports 12000-12299, no pacing"
+        },
+        {
+          "variant": "wide_random",
+          "scenario_reference": "S1_RECON/wide_random",
+          "description": "320 random ports from 11000-13999, no pacing"
+        },
+        {
+          "variant": "slow_sweep",
+          "scenario_reference": "S1_RECON/slow_sweep",
+          "description": "sequential sweep of ports 12100-12169 with 40-120 ms pacing"
+        },
+        {
+          "variant": "service_probe",
+          "scenario_reference": "S1_RECON/service_probe",
+          "description": "targeted connect + banner read on the four service ports only"
+        }
+      ]
+    },
+    {
+      "scenario_id": "S2_FAILED_AUTH",
+      "name": "Simulated failed connections and authentication attempts",
+      "label": "failed_authentication",
+      "status": "approved-in-lab-only",
+      "variants": [
+        {
+          "variant": "single_account_repeat",
+          "scenario_reference": "S2_FAILED_AUTH/single_account_repeat",
+          "description": "one synthetic account, 15 wrong passwords on ssh_sim, fast"
+        },
+        {
+          "variant": "multi_account_spray",
+          "scenario_reference": "S2_FAILED_AUTH/multi_account_spray",
+          "description": "8 unknown synthetic accounts x 3 wrong passwords on http_sim /login, 100 ms pacing"
+        },
+        {
+          "variant": "slow_failed",
+          "scenario_reference": "S2_FAILED_AUTH/slow_failed",
+          "description": "8 wrong passwords against a valid synthetic account on ssh_sim, 0.4-0.8 s pacing"
+        },
+        {
+          "variant": "connect_and_drop",
+          "scenario_reference": "S2_FAILED_AUTH/connect_and_drop",
+          "description": "20 connections to ssh_sim/http_sim opened and dropped without authenticating"
+        }
+      ]
+    }
+  ]
+}
