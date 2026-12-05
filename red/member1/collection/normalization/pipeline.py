@@ -108,11 +108,11 @@ def to_frame(events):
 def write_events(events, out):
     out.mkdir(parents=True, exist_ok=True)
     df = to_frame(events)
-    df.to_csv(out / "events.csv", index=False, na_rep="")
+    df.to_csv(out / "events.csv", index=False, na_rep="", lineterminator="\n")
     (out / "events.json").write_text(json.dumps(events and [{k: e[k] for k in FIELDS} for e in events] or [], indent=1))
     feats = model_feature_fields()
     mo = df[~df["is_duplicate"]][["event_id"] + feats]
-    mo.to_csv(out / "model_observations.csv", index=False, na_rep="")
+    mo.to_csv(out / "model_observations.csv", index=False, na_rep="", lineterminator="\n")
     (out / "model_observations.json").write_text(mo.astype(object).where(mo.notna(), None).to_json(orient="records", indent=1))
     return df
 
@@ -123,6 +123,16 @@ def run(session, raw_root=None, truth_root=None, out_root=None):
     truth_root = pathlib.Path(truth_root or MEMBER1 / "data" / "ground_truth")
     out_root = pathlib.Path(out_root or MEMBER1 / "data" / "processed")
     raw, truth, out = raw_root / session, truth_root / session, out_root / session
+    required = (raw / "capture.pcap", raw / "target_app.log.jsonl", truth / "runs.jsonl")
+    missing = [str(path) for path in required if not path.exists()]
+    if missing:
+        raise FileNotFoundError(
+            f"Missing raw/truth files for session '{session}': {', '.join(missing)}. "
+            "On a host without AF_PACKET, replay the committed sample with "
+            "'python -m collection.normalization.pipeline session_sample "
+            "--raw-root data/samples/raw --truth-root data/samples/ground_truth "
+            "--out-root data/samples/processed'."
+        )
     cfg, quarantine = load_config(), []
     flow_ev, flow_stats = _flow_events(raw, cfg, quarantine)
     events = assign_ids_and_flag_duplicates(flow_ev + _app_events(raw, cfg, quarantine))
@@ -132,12 +142,12 @@ def run(session, raw_root=None, truth_root=None, out_root=None):
     runs = [json.loads(l) for l in (truth / "runs.jsonl").read_text().splitlines() if l.strip()]
     labels, unlabeled = label_events(events, runs)
     lab_df = pd.DataFrame(labels, columns=["event_id", "run_id", "scenario_id", "scenario_reference", "variant", "label"])
-    lab_df.to_csv(truth / "event_labels.csv", index=False)
+    lab_df.to_csv(truth / "event_labels.csv", index=False, lineterminator="\n")
     (truth / "event_labels.json").write_text(json.dumps(labels, indent=1))
     rs = run_summaries(events, labels, runs)
-    rs.to_csv(out / "run_summaries.csv", index=False)
+    rs.to_csv(out / "run_summaries.csv", index=False, lineterminator="\n")
     rl = pd.DataFrame([{"run_id": r["run_id"], "scenario_id": r["scenario_id"], "variant": r["variant"], "label": r["label"]} for r in runs]).sort_values("run_id")
-    rl.to_csv(truth / "run_labels.csv", index=False)
+    rl.to_csv(truth / "run_labels.csv", index=False, lineterminator="\n")
     meta = json.loads((raw / "session_meta.json").read_text()) if (raw / "session_meta.json").exists() else {}
     exp = sum(r["connection_attempts"] for r in runs)
     obs = int((df["event_type"] == "tcp_flow").sum())

@@ -2,7 +2,7 @@
 
 **Scenario ID:** `S2_FAILED_AUTH`  
 **Label (ground truth):** `failed_authentication`  
-**Dataset:** `session_main` (schema v1.0.0)
+**Dataset:** `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7` (schema v1.0.0)
 
 ## Objective
 Generate bounded failed authentication and dropped-connection events against local simulated services using synthetic identities and dummy passwords.
@@ -30,13 +30,13 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 ## Expected observations
 Many auth failures on ssh_sim/http_sim, `http_status=401` for http_sim logins, no successful logins; `connect_and_drop` shows short established flows with almost no payload and no application event.
 
-## Actual observations (measured, `session_main`)
+## Actual observations (measured, `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7`)
 
 | Variant | Runs | Mean flows/run | Mean distinct dst ports | Mean rejected ratio | Mean auth failures | Mean auth successes | Mean observed span (s) |
 |---|---|---|---|---|---|---|---|
-| `single_account_repeat` | 5 | 15.0 | 1.0 | 0.000 | 15.0 | 0.0 | 0.01 |
-| `multi_account_spray` | 5 | 24.0 | 1.0 | 0.000 | 24.0 | 0.0 | 2.33 |
-| `slow_failed` | 5 | 8.0 | 1.0 | 0.000 | 8.0 | 0.0 | 4.13 |
+| `single_account_repeat` | 5 | 15.0 | 1.0 | 0.000 | 15.0 | 0.0 | 0.02 |
+| `multi_account_spray` | 5 | 24.0 | 1.0 | 0.000 | 24.0 | 0.0 | 2.35 |
+| `slow_failed` | 5 | 8.0 | 1.0 | 0.000 | 8.0 | 0.0 | 4.14 |
 | `connect_and_drop` | 5 | 20.0 | 2.0 | 0.000 | 0.0 | 0.0 | 0.58 |
 
 Totals: 620 events ({'tcp_flow': 335, 'auth_attempt': 235, 'http_request': 50}); flow states {'established_closed': 235, 'established_reset': 100}; auth results {'failure': 235}.

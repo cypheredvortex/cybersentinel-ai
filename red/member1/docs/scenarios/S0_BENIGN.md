@@ -2,7 +2,7 @@
 
 **Scenario ID:** `S0_BENIGN`  
 **Label (ground truth):** `benign`  
-**Dataset:** `session_main` (schema v1.0.0)
+**Dataset:** `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7` (schema v1.0.0)
 
 ## Objective
 Provide ordinary, successful local client activity (plus realistic benign noise: a typo'd login, a 404) as the comparison class.
@@ -30,13 +30,13 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 ## Expected observations
 Mostly `established_closed` flows to the 4 service ports; `auth_result=success` events; `http_status=200`; at most one auth failure per run; zero `rejected` flows.
 
-## Actual observations (measured, `session_main`)
+## Actual observations (measured, `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7`)
 
 | Variant | Runs | Mean flows/run | Mean distinct dst ports | Mean rejected ratio | Mean auth failures | Mean auth successes | Mean observed span (s) |
 |---|---|---|---|---|---|---|---|
-| `web_browsing` | 5 | 11.0 | 1.0 | 0.000 | 0.0 | 0.0 | 1.62 |
-| `valid_login_session` | 5 | 4.0 | 2.0 | 0.000 | 0.0 | 2.0 | 0.22 |
-| `mixed_routine` | 5 | 11.0 | 2.0 | 0.000 | 1.0 | 2.0 | 0.92 |
+| `web_browsing` | 5 | 11.0 | 1.0 | 0.000 | 0.0 | 0.0 | 1.63 |
+| `valid_login_session` | 5 | 4.0 | 2.0 | 0.000 | 0.0 | 2.0 | 0.23 |
+| `mixed_routine` | 5 | 11.0 | 2.0 | 0.000 | 1.0 | 2.0 | 0.93 |
 | `health_check` | 5 | 12.0 | 4.0 | 0.000 | 0.0 | 0.0 | 4.67 |
 
 Totals: 335 events ({'tcp_flow': 190, 'http_request': 120, 'auth_attempt': 25}); flow states {'established_closed': 175, 'established_reset': 15}; auth results {'success': 20, 'failure': 5}.

@@ -1,12 +1,50 @@
 """Generate data dictionary, scenario specifications (with MEASURED observations), dataset statistics
-and the scenario catalogue from the actual processed dataset. Usage: python docs/build_docs.py [session]"""
-import importlib, json, pathlib, sys
+and the scenario catalogue from the actual processed dataset.
+
+Usage: python docs/build_docs.py [session] [--processed-root PATH] [--truth-root PATH]
+"""
+import argparse, importlib, json, pathlib, sys
 import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-SESSION = sys.argv[1] if len(sys.argv) > 1 else "session_main"
-proc, truth = ROOT / "data/processed" / SESSION, ROOT / "data/ground_truth" / SESSION
+
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument("session", nargs="?", default="session_main")
+ap.add_argument("--processed-root", default=None)
+ap.add_argument("--truth-root", default=None)
+a = ap.parse_args()
+SESSION = a.session
+default_proc = ROOT / "data" / "processed"
+default_truth = ROOT / "data" / "ground_truth"
+sample_proc = ROOT / "data" / "samples" / "processed"
+sample_truth = ROOT / "data" / "samples" / "ground_truth"
+
+if a.processed_root is None:
+    processed_root = sample_proc if (default_proc / SESSION).exists() is False and (sample_proc / SESSION).exists() else default_proc
+else:
+    processed_root = pathlib.Path(a.processed_root)
+if not processed_root.is_absolute():
+    processed_root = ROOT / processed_root
+
+if a.truth_root is None:
+    truth_root = sample_truth if processed_root == sample_proc else default_truth
+else:
+    truth_root = pathlib.Path(a.truth_root)
+if not truth_root.is_absolute():
+    truth_root = ROOT / truth_root
+
+proc, truth = processed_root / SESSION, truth_root / SESSION
+for required in (proc / "dataset_card.json", proc / "events.csv", proc / "run_summaries.csv",
+                 truth / "event_labels.csv", truth / "run_labels.csv", truth / "runs.jsonl"):
+    if not required.exists():
+        raise FileNotFoundError(
+            f"Missing required dataset file: {required}. "
+            "Run the normalization pipeline for this session, or replay the sample with "
+            "'python -m collection.normalization.pipeline session_sample "
+            "--raw-root data/samples/raw --truth-root data/samples/ground_truth "
+            "--out-root data/samples/processed'."
+        )
 schema = json.loads((ROOT / "schemas/event_schema_v1.0.0.json").read_text())
 card = json.loads((proc / "dataset_card.json").read_text())
 ev, lab = pd.read_csv(proc / "events.csv"), pd.read_csv(truth / "event_labels.csv")

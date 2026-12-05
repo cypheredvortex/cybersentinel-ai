@@ -11,7 +11,7 @@
 | Feature dictionary | `docs/data_dictionary.md`, `schemas/data_dictionary_v1.0.0.csv` |
 | Scenario catalogue (approved scenarios + variants) | `handoff/scenario_catalogue.json` |
 | Scenario -> observation mapping | `data/ground_truth/session_main/event_labels.csv` (event_id -> run_id, scenario_id, scenario_reference, variant, label) and `run_labels.csv` |
-| Replay / regeneration | `README.md` section "Reproduce" |
+| Live demo / replay | [Repository README](../../../README.md) sections "Demo - operator-approved live run, logs, and Member 2 handoff" and "Option A - Replay the supplied sample" |
 | Automated quality report | `data/processed/session_main/quality_report.json` |
 
 **Labels are target-only.** Join labels to features by `event_id` / `run_id` inside your training script; never pass `label`, `scenario_id`,

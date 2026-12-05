@@ -2,7 +2,7 @@
 
 **Scenario ID:** `S1_RECON`  
 **Label (ground truth):** `reconnaissance`  
-**Dataset:** `session_main` (schema v1.0.0)
+**Dataset:** `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7` (schema v1.0.0)
 
 ## Objective
 Generate observable reconnaissance against the single loopback target using bounded connect-only probing.
@@ -30,13 +30,13 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 ## Expected observations
 High `n_flows` and `n_distinct_dst_ports`, `rejected_ratio` near 1 for sweeps; banner reads for `service_probe`; zero auth events.
 
-## Actual observations (measured, `session_main`)
+## Actual observations (measured, `redteam_20261205T162535Z_fdaf3a4de9f84a8e9893456ca2ca6df7`)
 
 | Variant | Runs | Mean flows/run | Mean distinct dst ports | Mean rejected ratio | Mean auth failures | Mean auth successes | Mean observed span (s) |
 |---|---|---|---|---|---|---|---|
-| `narrow_sweep` | 5 | 300.0 | 300.0 | 0.990 | 0.0 | 0.0 | 0.01 |
-| `wide_random` | 5 | 320.0 | 320.0 | 0.999 | 0.0 | 0.0 | 0.01 |
-| `slow_sweep` | 5 | 70.0 | 70.0 | 0.986 | 0.0 | 0.0 | 5.78 |
+| `narrow_sweep` | 5 | 300.0 | 300.0 | 0.990 | 0.0 | 0.0 | 0.05 |
+| `wide_random` | 5 | 320.0 | 320.0 | 0.999 | 0.0 | 0.0 | 0.04 |
+| `slow_sweep` | 5 | 70.0 | 70.0 | 0.986 | 0.0 | 0.0 | 5.77 |
 | `service_probe` | 5 | 4.0 | 4.0 | 0.000 | 0.0 | 0.0 | 1.06 |
 
 Totals: 3481 events ({'tcp_flow': 3470, 'http_request': 11}); flow states {'rejected': 3429, 'established_reset': 26, 'established_closed': 15}; auth results {}.
