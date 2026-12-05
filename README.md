@@ -39,6 +39,29 @@ The three scenario classes are:
 | `reconnaissance` | `S1_RECON` | Controlled port sweeps and service probes |
 | `failed_authentication` | `S2_FAILED_AUTH` | Failed logins and connection attempts |
 
+### Target and scenario behavior
+
+The only target is the project's own simulator at `127.0.0.1`; there is no remote host. The simulator listens on four configured ports: HTTP-like service `12080`, SSH-like service `12222`, FTP-like banner service `12121`, and database-like banner service `13306`. These are deliberately local protocol simulators, not real services.
+
+| Class | What the scenario does in this lab | What it is intended to measure |
+|---|---|---|
+| Benign | Sends scripted page requests, health checks and synthetic successful/occasional mistyped logins | Ordinary established flows, successful application events and normal HTTP responses |
+| Reconnaissance | Performs bounded TCP connect probes against ports on the local simulator; one variant reads simulator banners | Flow count, destination-port variety, rejected connections and service-probe events |
+| Failed authentication | Sends bounded login attempts using only the dummy identities/passwords in the simulator, or opens and drops a simulated connection | Authentication success/failure events, HTTP error status and connection behavior |
+
+This is a **controlled data-generation lab**, not a tool for testing real systems. Do not change the target, authorized range, or guard to direct scenarios at other hosts.
+
+### Data collected and generated
+
+Two independent evidence sources are combined:
+
+1. `red/member1/data/samples/raw/session_sample/capture.pcap`: local TCP packet headers from the loopback interface. The capture is outgoing-only, truncates headers at 80 bytes, and does not retain application payloads. A live session writes the same filename under `red/member1/data/raw/<session>/`.
+2. `red/member1/data/samples/raw/session_sample/target_app.log.jsonl`: simulator-generated application records for HTTP requests and authentication attempts. Passwords are not logged. A live session writes the same filename under `red/member1/data/raw/<session>/`.
+
+The pipeline reconstructs TCP flows and combines them with application records. The event table contains UTC timestamp, source/destination address and port, protocol, event type, service, flow state, duration, packet/byte counts, authentication result and HTTP status. Fields that do not apply to a particular event type are structurally null. The exact definitions are in [red/member1/schemas/event_schema_v1.0.0.json](red/member1/schemas/event_schema_v1.0.0.json) and [red/member1/docs/data_dictionary.md](red/member1/docs/data_dictionary.md).
+
+Ground truth (scenario, variant, label and run ID) is stored separately from model observations to prevent label leakage. The primary learning table is `red/member1/data/processed/<session>/run_summaries.csv`; `red/member1/data/processed/<session>/model_observations.csv` is event-level and must not be randomly split by row.
+
 ## Safety model
 
 The laboratory is restricted by several mandatory controls:
@@ -53,7 +76,7 @@ The laboratory is restricted by several mandatory controls:
 - Every live scenario run requires `--approved-by "HUMAN NAME"`.
 - Scenario recommendations are not executed automatically.
 
-The complete laboratory configuration is at [lab.json](red/member1/lab/configuration/lab.json).
+The complete laboratory configuration is at [red/member1/lab/configuration/lab.json](red/member1/lab/configuration/lab.json).
 
 ## Important distinction
 
@@ -71,73 +94,143 @@ Observed findings + objective/context -> Which scenario should be performed next
 
 Member 2 must therefore define a recommendation target separately before building a real recommendation model. The current model target is only `benign`, `reconnaissance`, or `failed_authentication`.
 
-## Prerequisites
+## Run and validate on Windows (PowerShell)
 
-Use Python 3.10 or newer.
+The commands below are for **PowerShell**, not Bash. They work from any current directory and replay the included sample. This validates preprocessing and tests; it does **not** start the target, contact the simulator ports, or create a new live collection.
 
-```powershell
-cd C:\Users\Dell\cybersentinel-ai\red\member1
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-Live Linux packet capture additionally requires:
-
-- Linux;
-- the `AF_PACKET` socket API;
-- permission to capture loopback traffic, usually root or `CAP_NET_RAW`.
-
-Windows and hosts without AF_PACKET can replay the committed sample. They cannot perform live packet capture.
-
-## Choose how to use the project
-
-### Option A - Replay the supplied sample
-
-Use this option first. It requires no administrator permissions, external targets or live scenario execution.
-
-From the repository root:
+Copy and run this one block:
 
 ```powershell
-cd C:\Users\Dell\cybersentinel-ai\red\member1
-python -m collection.normalization.pipeline session_sample --raw-root data/samples/raw --truth-root data/samples/ground_truth --out-root data/samples/processed
-python docs/build_docs.py session_sample
-python -m pytest -q
+# Enter the project folder that contains requirements.txt, lab/, collection/, and tests/.
+Set-Location 'C:\Users\Dell\cybersentinel-ai\red\member1'
+
+# Create a project-local Python environment; this does not start any lab service.
+py -3 -m venv .venv
+
+# Stop here if Python could not create the environment.
+if ($LASTEXITCODE -ne 0) { throw 'Virtual environment creation failed.' }
+
+# Install this project's Python dependencies into that environment.
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Stop here if dependency installation failed.
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+
+# Replay the 12 already-recorded sample runs; no target or attack scenario is launched.
+& .\.venv\Scripts\python.exe -m collection.normalization.pipeline session_sample --raw-root data/samples/raw --truth-root data/samples/ground_truth --out-root data/samples/processed
+
+# Stop here if sample parsing, normalization, or labeling failed.
+if ($LASTEXITCODE -ne 0) { throw 'Sample replay failed.' }
+
+# Regenerate the documentation from the processed sample session.
+& .\.venv\Scripts\python.exe docs/build_docs.py session_sample
+
+# Stop here if documentation generation failed.
+if ($LASTEXITCODE -ne 0) { throw 'Documentation generation failed.' }
+
+# Run the project's automated test suite.
+& .\.venv\Scripts\python.exe -m pytest -q
+
+# Stop here if any test failed.
+if ($LASTEXITCODE -ne 0) { throw 'Tests failed.' }
 ```
 
-This reads the committed sample capture and application log, reconstructs events, adds ground truth and rebuilds the processed files. The sample contains 12 runs and 887 events; it is for development and replay validation, not independent training volume.
+Your pasted output shows this replay worked as intended: it produced 887 events, observed all 799 expected flows, generated the documentation, and finished with 46 tests passed and 1 skipped. The quality gate is correctly **false** because this sample has 12 independent runs while the gate requires 60; that is a sample-size warning, not a replay or test failure. The skipped test requires live capture.
 
-### Option B - Run the authorized laboratory on Linux
+The replay overwrites generated files in `red/member1/data/samples/processed/session_sample/` and label exports in `red/member1/data/samples/ground_truth/session_sample/`; it leaves raw evidence in `red/member1/data/samples/raw/session_sample/` and the run manifest unchanged.
 
-Run the checks and generate a new session:
+**A new full collection cannot run natively in Windows Python.** Live capture requires Linux `AF_PACKET`; native Windows fails the capture check and [red/member1/lab/scripts/run_lab.py](red/member1/lab/scripts/run_lab.py) refuses to run scenarios. To run it from Windows, use the WSL PowerShell commands below.
 
-```bash
-cd red/member1
-python -m pip install -r requirements.txt
-python -m lab.scripts.isolation
-python -m lab.scripts.run_lab --dry-run
-python -m lab.scripts.run_lab --session my_session --seed 1337 --reps 5 --approved-by "YOUR NAME"
-python -m collection.normalization.pipeline my_session
-python docs/build_docs.py my_session
-python -m pytest -q
+### Run a live collection from Windows PowerShell using WSL
+
+The live capture is Linux-only, but you can invoke it from **Windows PowerShell** through WSL. These commands target the installed `Ubuntu` WSL 2 distribution and the repository at `C:\Users\Dell\cybersentinel-ai`. The project is mounted in WSL at `/mnt/c/Users/Dell/cybersentinel-ai`.
+
+The capture check requires `AF_PACKET` permission. In this WSL setup, it fails as the regular Linux user and passes as `root`, so the isolation pre-check and live orchestrator below deliberately use `wsl.exe -u root`. The other steps use the regular WSL user. The orchestrator starts and stops the simulator itself; **do not start the target separately**. Its services bind only to `127.0.0.1`: HTTP-like port `12080`, FTP-like port `12121`, SSH-like port `12222`, and database-like port `13306`. The scenarios run only against the simulator and within the configured loopback port range `11000-13999`.
+
+Copy and run this block in **Windows PowerShell**:
+
+```powershell
+# Set the WSL working directory to the member 1 project.
+$WSL_PROJECT = '/mnt/c/Users/Dell/cybersentinel-ai/red/member1'
+
+# Create a separate WSL environment so it cannot collide with Windows' existing .venv.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- python3 -m venv .venv-wsl
+
+# Stop if WSL could not create the virtual environment.
+if ($LASTEXITCODE -ne 0) { throw 'WSL virtual environment creation failed.' }
+
+# Install dependencies into the separate WSL virtual environment.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- .venv-wsl/bin/python -m pip install -r requirements.txt
+
+# Stop if dependency installation failed.
+if ($LASTEXITCODE -ne 0) { throw 'WSL dependency installation failed.' }
+
+# Verify loopback scope and AF_PACKET capture availability as root before collecting anything.
+wsl.exe -d Ubuntu -u root --cd $WSL_PROJECT -- .venv-wsl/bin/python -m lab.scripts.isolation
+
+# Stop unless every isolation check passes.
+if ($LASTEXITCODE -ne 0) { throw 'WSL isolation pre-check failed; no live run was started.' }
+
+# Preview the 60-run scenario plan; --dry-run starts no service and sends no traffic.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- .venv-wsl/bin/python -m lab.scripts.run_lab --seed 1337 --reps 5 --dry-run
+
+# Stop if the orchestrator could not build the plan.
+if ($LASTEXITCODE -ne 0) { throw 'WSL dry-run failed.' }
+
+# Enter the name of the human operator approving this loopback-only run.
+$OPERATOR = Read-Host 'Operator approving this loopback-only run'
+
+# Require a non-empty operator name before creating the session.
+if ([string]::IsNullOrWhiteSpace($OPERATOR)) { throw 'An operator name is required.' }
+
+# Make a new session identifier so existing session files are not overwritten.
+$SESSION = "redteam_{0}_{1}" -f ([DateTime]::UtcNow.ToString('yyyyMMddTHHmmssZ')), ([guid]::NewGuid().ToString('N'))
+
+# As root, start the four local services on 127.0.0.1 ports 12080, 12121, 12222, and 13306;
+# run all 12 approved scenario variants five times each, capture evidence, and stop the target.
+wsl.exe -d Ubuntu -u root --cd $WSL_PROJECT -- .venv-wsl/bin/python -m lab.scripts.run_lab --session "$SESSION" --seed 1337 --reps 5 --approved-by "$OPERATOR"
+
+# Stop if the orchestrator refused or failed the live run.
+if ($LASTEXITCODE -ne 0) { throw 'Live collection failed; do not continue to processing.' }
+
+# Normalize the session's packet capture and application log, then export labels and features.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- .venv-wsl/bin/python -m collection.normalization.pipeline "$SESSION"
+
+# Stop if normalization or labeling failed.
+if ($LASTEXITCODE -ne 0) { throw 'Session processing failed.' }
+
+# Generate session-specific documentation and statistics.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- .venv-wsl/bin/python docs/build_docs.py "$SESSION"
+
+# Stop if documentation generation failed.
+if ($LASTEXITCODE -ne 0) { throw 'Documentation generation failed.' }
+
+# Run the automated tests inside WSL.
+wsl.exe -d Ubuntu --cd $WSL_PROJECT -- .venv-wsl/bin/python -m pytest -q
+
+# Report any test failure to PowerShell.
+if ($LASTEXITCODE -ne 0) { throw 'WSL tests failed.' }
 ```
 
-`run_lab.py` refuses execution if:
+The WSL live run should create 60 runs (12 variants x 5 repetitions). The orchestrator writes raw evidence, ground truth, and processed outputs under `red/member1/data/raw/<session>/`, `red/member1/data/ground_truth/<session>/`, and `red/member1/data/processed/<session>/`, respectively. The WSL isolation pre-check passed as root, and the 60-run dry-run preview passed. The live collection itself has **not** been run as part of this README update.
+
+**Member 2 handoff:** for a full live session, join `red/member1/data/processed/<session>/run_summaries.csv` to `red/member1/data/ground_truth/<session>/run_labels.csv` one-to-one on `run_id`. Keep `label`, `scenario_id`, and `variant` out of model features and split/evaluate by `run_id`. Do not randomly split event-level `model_observations.csv`.
+
+The live orchestrator refuses execution if:
 
 - `--approved-by` is absent;
 - isolation checks fail;
 - the target is not bound exclusively to loopback;
-- live capture cannot start;
-- an incomplete or dropped capture is later detected.
+- live capture cannot start (the scenario loop does not begin);
+- a later pipeline quality report detects an incomplete or dropped capture. The pipeline records this as a failed quality gate; it does not repair the capture.
 
 Never replace `127.0.0.1` or widen the port range without explicitly updating and auditing the laboratory design.
 
-## Sequential project workflow
+## Project workflow and implementation
 
-### Step 1 - Configure the laboratory
+### 1. Configure the laboratory
 
-Start with [lab.json](red/member1/lab/configuration/lab.json). It defines:
+Start with [red/member1/lab/configuration/lab.json](red/member1/lab/configuration/lab.json). It defines:
 
 - the loopback target;
 - the authorized port range;
@@ -145,11 +238,11 @@ Start with [lab.json](red/member1/lab/configuration/lab.json). It defines:
 - the maximum connection count;
 - the synthetic account names.
 
-Review [architecture.md](red/member1/lab/architecture/architecture.md) before changing the system.
+Review [red/member1/lab/architecture/architecture.md](red/member1/lab/architecture/architecture.md) before changing the system.
 
-### Step 2 - Inspect or start the target
+### 2. Start the target and execute scenarios
 
-The target implementation is [target_service.py](red/member1/lab/scripts/target_service.py). It implements four local TCP services:
+The target implementation is [red/member1/lab/scripts/target_service.py](red/member1/lab/scripts/target_service.py). It implements four local TCP services:
 
 | Port | Service | Behavior |
 |---|---|---|
@@ -158,26 +251,15 @@ The target implementation is [target_service.py](red/member1/lab/scripts/target_
 | 12121 | `ftp_sim` | Banner only |
 | 13306 | `db_sim` | Banner only |
 
-For normal data collection, do not start these manually. [run_lab.py](red/member1/lab/scripts/run_lab.py) starts, captures and stops everything.
+[red/member1/lab/scripts/run_lab.py](red/member1/lab/scripts/run_lab.py) starts and stops the target automatically around the approved scenario plan. Do not start the target manually for a normal collection run; the standalone [red/member1/lab/scripts/labctl.py](red/member1/lab/scripts/labctl.py) control is for inspection/manual service testing only.
 
-For manual testing:
+Scenario implementations are under [red/member1/scenarios/](red/member1/scenarios/):
 
-```powershell
-python -m lab.scripts.labctl status
-python -m lab.scripts.labctl start
-```
+- [red/member1/scenarios/benign_activity/scenario.py](red/member1/scenarios/benign_activity/scenario.py)
+- [red/member1/scenarios/reconnaissance/scenario.py](red/member1/scenarios/reconnaissance/scenario.py)
+- [red/member1/scenarios/failed_connections/scenario.py](red/member1/scenarios/failed_connections/scenario.py)
 
-`labctl start` is foreground mode and uses `Ctrl+C` to stop. It should remain loopback-only.
-
-### Step 3 - Execute the scenario plan
-
-Scenario implementations are under [scenarios/](red/member1/scenarios/):
-
-- [benign_activity/scenario.py](red/member1/scenarios/benign_activity/scenario.py)
-- [reconnaissance/scenario.py](red/member1/scenarios/reconnaissance/scenario.py)
-- [failed_connections/scenario.py](red/member1/scenarios/failed_connections/scenario.py)
-
-The scenarios share scope and connection-budget enforcement from [common.py](red/member1/scenarios/common.py).
+The scenarios share scope and connection-budget enforcement from [red/member1/scenarios/common.py](red/member1/scenarios/common.py).
 
 The default plan contains 12 variants and five repetitions of each variant:
 
@@ -187,33 +269,27 @@ The default plan contains 12 variants and five repetitions of each variant:
 | Reconnaissance | narrow sweep, wide random, slow sweep, service probe |
 | Failed authentication | single-account repeat, multi-account spray, slow failed, connect-and-drop |
 
-Use `--dry-run` to inspect the plan without creating or running anything.
+The optional `--dry-run` flag previews the plan without creating a session or sending scenario traffic.
 
-### Step 4 - Collect raw evidence
+### 3. Collect raw evidence
 
-Live collection creates a session directory under [data/raw/](red/member1/data/raw/). Typical files are:
+For a live session, collection creates `red/member1/data/raw/<session>/` and `red/member1/data/ground_truth/<session>/`. The latter contains execution metadata required to label the observations; it is not model input. Typical raw files are:
 
 | File | Purpose |
 |---|---|
-| `capture.pcap` | Captured loopback TCP packets |
-| `target_app.log.jsonl` | Authentication and HTTP application events |
-| `isolation_report.json` | Isolation-check results |
-| `session_meta.json` | Session ID, seed, approval, counts, packet drops and file hashes |
+| `red/member1/data/raw/<session>/capture.pcap` | Captured loopback TCP packets |
+| `red/member1/data/raw/<session>/target_app.log.jsonl` | Authentication and HTTP application events |
+| `red/member1/data/raw/<session>/isolation_report.json` | Isolation-check results |
+| `red/member1/data/raw/<session>/session_meta.json` | Session ID, seed, approval, counts, packet drops and file hashes |
 
-The capture implementation is [sniffer.py](red/member1/lab/scripts/sniffer.py). It writes a classic pcap file and records packet-drop information. It captures headers only and does not retain payload content.
+The capture implementation is [red/member1/lab/scripts/sniffer.py](red/member1/lab/scripts/sniffer.py). It writes `red/member1/data/raw/<session>/capture.pcap` and records packet-drop information. It captures headers only and does not retain payload content. The target's JSONL application log is `red/member1/data/raw/<session>/target_app.log.jsonl`. The run manifest is `red/member1/data/ground_truth/<session>/runs.jsonl`.
 
-### Step 5 - Run preprocessing
+### 4. Normalize, label, and validate
 
-Run:
+The single pipeline invocation shown in the live workflow reads the pcap and application log, then:
 
-```powershell
-python -m collection.normalization.pipeline my_session
-```
-
-The pipeline performs these operations in sequence:
-
-1. Reads `capture.pcap`.
-2. Reads `target_app.log.jsonl`.
+1. Reads `red/member1/data/raw/<session>/capture.pcap`.
+2. Reads `red/member1/data/raw/<session>/target_app.log.jsonl`.
 3. Reconstructs TCP flows.
 4. Normalizes timestamps to UTC.
 5. Creates deterministic event IDs.
@@ -224,87 +300,77 @@ The pipeline performs these operations in sequence:
 10. Aggregates observations per run.
 11. Exports processed files and the quality report.
 
-The main implementation is [pipeline.py](red/member1/collection/normalization/pipeline.py).
+The main implementation is [red/member1/collection/normalization/pipeline.py](red/member1/collection/normalization/pipeline.py).
 
 Supporting modules are:
 
 | File | Purpose |
 |---|---|
-| [pcap_parser.py](red/member1/collection/parsers/pcap_parser.py) | Reads and validates pcap records |
-| [app_log_parser.py](red/member1/collection/parsers/app_log_parser.py) | Parses the target application JSONL log |
-| [flows.py](red/member1/collection/normalization/flows.py) | Reconstructs TCP flows and connection states |
-| [timeutil.py](red/member1/collection/normalization/timeutil.py) | Normalizes timestamps |
-| [labeling.py](red/member1/collection/normalization/labeling.py) | Associates events with runs and creates run summaries |
-| [leakage.py](red/member1/collection/normalization/leakage.py) | Detects ground-truth fields and scenario-revealing values |
+| [red/member1/collection/parsers/pcap_parser.py](red/member1/collection/parsers/pcap_parser.py) | Reads and validates pcap records |
+| [red/member1/collection/parsers/app_log_parser.py](red/member1/collection/parsers/app_log_parser.py) | Parses the target application JSONL log |
+| [red/member1/collection/normalization/flows.py](red/member1/collection/normalization/flows.py) | Reconstructs TCP flows and connection states |
+| [red/member1/collection/normalization/timeutil.py](red/member1/collection/normalization/timeutil.py) | Normalizes timestamps |
+| [red/member1/collection/normalization/labeling.py](red/member1/collection/normalization/labeling.py) | Associates events with runs and creates run summaries |
+| [red/member1/collection/normalization/leakage.py](red/member1/collection/normalization/leakage.py) | Detects ground-truth fields and scenario-revealing values |
 
-### Step 6 - Use the generated files correctly
+### 5. Use the generated files correctly
 
 #### Raw evidence
 
-Under [data/raw/](red/member1/data/raw/):
+Under [red/member1/data/raw/](red/member1/data/raw/):
 
 - preserve original files;
 - do not overwrite a previous session;
-- use pcap and JSONL to investigate collection failures;
-- verify SHA-256 hashes from `session_meta.json`.
+- use `red/member1/data/raw/<session>/capture.pcap` and `red/member1/data/raw/<session>/target_app.log.jsonl` to investigate collection failures;
+- verify SHA-256 hashes from `red/member1/data/raw/<session>/session_meta.json`.
 
 #### Ground truth
 
-Under [data/ground_truth/](red/member1/data/ground_truth/):
+Under [red/member1/data/ground_truth/](red/member1/data/ground_truth/):
 
 | File | Purpose |
 |---|---|
-| `runs.jsonl` | Complete execution metadata, time window, scenario, variant and approved session |
-| `run_labels.csv` | One row per execution: run ID, scenario, variant and label |
-| `event_labels.csv` | Maps event ID to run, scenario, variant and label |
-| `event_labels.json` | JSON version of event labels |
+| `red/member1/data/ground_truth/<session>/runs.jsonl` | Complete execution metadata, time window, scenario, variant and approved session |
+| `red/member1/data/ground_truth/<session>/run_labels.csv` | One row per execution: run ID, scenario, variant and label |
+| `red/member1/data/ground_truth/<session>/event_labels.csv` | Maps event ID to run, scenario, variant and label |
+| `red/member1/data/ground_truth/<session>/event_labels.json` | JSON version of event labels |
 
 Ground truth is a target and evaluation input only. It must not enter the feature matrix.
 
 #### Processed evidence
 
-Under [data/processed/](red/member1/data/processed/):
+Under [red/member1/data/processed/](red/member1/data/processed/):
 
 | File | Purpose |
 |---|---|
-| `events.csv` / `events.json` | Complete normalized event table |
-| `model_observations.csv` / `.json` | Event features without ground-truth columns |
-| `run_summaries.csv` | One behavioral observation vector per execution |
-| `quarantine.jsonl` | Invalid or malformed records |
-| `dataset_card.json` | Dataset counts, completeness and limitations |
-| `quality_report.json` | Quality gate, missing values, leakage checks and baseline metrics |
+| `red/member1/data/processed/<session>/events.csv` / `red/member1/data/processed/<session>/events.json` | Complete normalized event table |
+| `red/member1/data/processed/<session>/model_observations.csv` / `red/member1/data/processed/<session>/model_observations.json` | Event features without ground-truth columns |
+| `red/member1/data/processed/<session>/run_summaries.csv` | One behavioral observation vector per execution |
+| `red/member1/data/processed/<session>/quarantine.jsonl` | Invalid or malformed records |
+| `red/member1/data/processed/<session>/dataset_card.json` | Dataset counts, completeness and limitations |
+| `red/member1/data/processed/<session>/quality_report.json` | Quality gate, missing values, leakage checks and baseline metrics |
 
-For Member 2, use [run_summaries.csv](red/member1/data/processed/session_main/run_summaries.csv) joined to [run_labels.csv](red/member1/data/ground_truth/session_main/run_labels.csv). This is the primary representation because each example corresponds to one execution.
+For Member 2, use [red/member1/data/processed/session_main/run_summaries.csv](red/member1/data/processed/session_main/run_summaries.csv) joined to [red/member1/data/ground_truth/session_main/run_labels.csv](red/member1/data/ground_truth/session_main/run_labels.csv). This is the primary representation because each example corresponds to one execution.
 
-Do not randomly split `model_observations.csv` by row. Events from the same execution would cross into both training and testing.
+Do not randomly split `red/member1/data/processed/<session>/model_observations.csv` by row. Events from the same execution would cross into both training and testing.
 
-### Step 7 - Generate or inspect documentation
+### 6. Generated documentation
 
-```powershell
-python docs/build_docs.py my_session
-```
+The docs-generation step in the main workflow regenerates:
 
-This regenerates:
-
-- [data_dictionary.md](red/member1/docs/data_dictionary.md);
-- [dataset_statistics.md](red/member1/docs/dataset_statistics.md);
-- scenario documentation under [docs/scenarios/](red/member1/docs/scenarios/);
-- [scenario_catalogue.json](red/member1/handoff/scenario_catalogue.json).
+- [red/member1/docs/data_dictionary.md](red/member1/docs/data_dictionary.md);
+- [red/member1/docs/dataset_statistics.md](red/member1/docs/dataset_statistics.md);
+- scenario documentation under [red/member1/docs/scenarios/](red/member1/docs/scenarios/);
+- [red/member1/handoff/scenario_catalogue.json](red/member1/handoff/scenario_catalogue.json).
 
 The data dictionary explains feature meaning, units and missing-value behavior. The schemas contain machine-readable field definitions:
 
-- [event_schema_v1.0.0.json](red/member1/schemas/event_schema_v1.0.0.json);
-- [ground_truth_schema_v1.0.0.json](red/member1/schemas/ground_truth_schema_v1.0.0.json).
+- [red/member1/schemas/event_schema_v1.0.0.json](red/member1/schemas/event_schema_v1.0.0.json);
+- [red/member1/schemas/ground_truth_schema_v1.0.0.json](red/member1/schemas/ground_truth_schema_v1.0.0.json).
 
-### Step 8 - Validate quality
+### 7. Validate quality
 
-Run:
-
-```powershell
-python -m pytest -q
-```
-
-The test suite verifies:
+The final test step in the main workflow verifies:
 
 - laboratory scope and isolation;
 - scenario approval;
@@ -334,11 +400,11 @@ The delivered main session currently has:
 - zero detected leakage fields;
 - complete 3995/3995 flow capture.
 
-The quality gate is recorded in [quality_report.json](red/member1/data/processed/session_main/quality_report.json).
+The quality gate is recorded in [red/member1/data/processed/session_main/quality_report.json](red/member1/data/processed/session_main/quality_report.json).
 
-### Step 9 - Handoff to Member 2
+### 8. Handoff to Member 2
 
-Member 2 should start with [member2_recommendation_model.md](red/member1/handoff/member2_recommendation_model.md).
+Member 2 should start with [red/member1/handoff/member2_recommendation_model.md](red/member1/handoff/member2_recommendation_model.md).
 
 The recommended run-level features are:
 
@@ -399,27 +465,21 @@ y_train = y.iloc[train_index]
 y_test = y.iloc[test_index]
 ```
 
-Fit imputation and scaling inside each training fold, never on the full dataset. The existing baseline can be found in `quality_report.json`.
+Fit imputation and scaling inside each training fold, never on the full dataset. The existing baseline can be found in `red/member1/data/processed/session_main/quality_report.json`.
 
 ## Resetting generated data
 
-To remove generated raw, processed and ground-truth sessions while preserving schemas and the replay sample:
-
-```powershell
-python -m lab.scripts.labctl reset --yes
-```
-
-The reset command will not delete `data/samples`.
+The optional reset control in [red/member1/lab/scripts/labctl.py](red/member1/lab/scripts/labctl.py) is destructive: it removes every generated session in `red/member1/data/raw/`, `red/member1/data/processed/` and `red/member1/data/ground_truth/`, not just one session. It preserves `red/member1/data/samples/`. Reset is not required for normal setup or replay; use it only when you intentionally want to delete all generated datasets.
 
 ## Troubleshooting
 
 ### `ModuleNotFoundError: fcntl`
 
-The live laboratory uses Linux-only APIs. On Windows, use replay instead of live capture.
+The live laboratory uses Linux-only APIs. Native Windows Python cannot run live capture; use the WSL PowerShell workflow above for live collection, or use sample replay.
 
 ### `sniffer failed to start`
 
-AF_PACKET is unavailable or the process lacks capture privileges. Use the replay command with `session_sample`.
+AF_PACKET is unavailable or the process lacks capture privileges. In WSL, rerun the documented isolation pre-check as root; if capture is still unavailable, do not run scenarios and use the replay command with the committed files under `red/member1/data/samples/`.
 
 ### `capture_completeness.complete=false`
 
@@ -435,30 +495,30 @@ A session directory already exists. Use a new session ID. Session directories ar
 
 ### Port already in use
 
-Check which process owns ports `12080`, `12222`, `12121` or `13306`. Stop it before generating a live session.
+Check which process owns ports `12080`, `12222`, `12121` or `13306`. Stop it before generating a live session. The configured port definitions are in [red/member1/lab/configuration/lab.json](red/member1/lab/configuration/lab.json).
 
 ## Repository directory map
 
 | Directory | Responsibility |
 |---|---|
-| [lab/](red/member1/lab/) | Laboratory configuration, services, capture, isolation and orchestration |
-| [scenarios/](red/member1/scenarios/) | Approved benign, reconnaissance and failed-auth scenario implementations |
-| [collection/](red/member1/collection/) | Parsers, flow reconstruction, normalization, labeling and leakage detection |
-| [schemas/](red/member1/schemas/) | Versioned machine-readable observation and ground-truth schemas |
-| [data/raw/](red/member1/data/raw/) | Immutable session evidence |
-| [data/processed/](red/member1/data/processed/) | Normalized events, features and validation reports |
-| [data/ground_truth/](red/member1/data/ground_truth/) | Run and event labels, kept outside model feature exports |
-| [data/samples/](red/member1/data/samples/) | Replay-only sample with raw, ground-truth and processed data |
-| [docs/](red/member1/docs/) | Data dictionary, statistics, experiment journal and scenario specifications |
-| [handoff/](red/member1/handoff/) | Member 2, Member 3 and Blue Team handoff files |
-| [tests/](red/member1/tests/) | Automated schema, pipeline, isolation, reproducibility and leakage tests |
+| [red/member1/lab/](red/member1/lab/) | Laboratory configuration, services, capture, isolation and orchestration |
+| [red/member1/scenarios/](red/member1/scenarios/) | Approved benign, reconnaissance and failed-auth scenario implementations |
+| [red/member1/collection/](red/member1/collection/) | Parsers, flow reconstruction, normalization, labeling and leakage detection |
+| [red/member1/schemas/](red/member1/schemas/) | Versioned machine-readable observation and ground-truth schemas |
+| [red/member1/data/raw/](red/member1/data/raw/) | Immutable session evidence |
+| [red/member1/data/processed/](red/member1/data/processed/) | Normalized events, features and validation reports |
+| [red/member1/data/ground_truth/](red/member1/data/ground_truth/) | Run and event labels, kept outside model feature exports |
+| [red/member1/data/samples/](red/member1/data/samples/) | Replay-only sample with raw, ground-truth and processed data |
+| [red/member1/docs/](red/member1/docs/) | Data dictionary, statistics, experiment journal and scenario specifications |
+| [red/member1/handoff/](red/member1/handoff/) | Member 2, Member 3 and Blue Team handoff files |
+| [red/member1/tests/](red/member1/tests/) | Automated schema, pipeline, isolation, reproducibility and leakage tests |
 
 ## Handoff files
 
-- [Member 2 - scenario identification](red/member1/handoff/member2_recommendation_model.md)
-- [Member 3 - dashboard and evaluation](red/member1/handoff/member3_dashboard.md)
-- [Blue Team - event compatibility](red/member1/handoff/blue_team.md)
-- [Approved scenario catalogue](red/member1/handoff/scenario_catalogue.json)
+- [red/member1/handoff/member2_recommendation_model.md](red/member1/handoff/member2_recommendation_model.md) - Member 2 scenario identification
+- [red/member1/handoff/member3_dashboard.md](red/member1/handoff/member3_dashboard.md) - Member 3 dashboard and evaluation
+- [red/member1/handoff/blue_team.md](red/member1/handoff/blue_team.md) - Blue Team event compatibility
+- [red/member1/handoff/scenario_catalogue.json](red/member1/handoff/scenario_catalogue.json) - approved scenario catalogue
 
 ## Limitations
 

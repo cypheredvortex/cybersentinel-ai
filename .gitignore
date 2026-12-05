@@ -8,3 +8,4 @@ red/member1/data/raw/*
 !red/member1/data/samples/raw/**/*.pcap
 .env
 *.key
+red/member1/.venv-wsl/
