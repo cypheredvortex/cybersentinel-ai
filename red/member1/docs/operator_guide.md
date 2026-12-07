@@ -1,59 +1,105 @@
-# Member 1 operator interface
+# Member 1 Operator Guide
 
-The local operator interface exposes Member 1's existing lab and data pipeline. It is deliberately separate from the Member 2 recommendation model and the Member 3 project dashboard.
+This guide covers the local interface for operating and demonstrating the existing CyberSentinel Member 1 laboratory. The interface calls the project pipeline and orchestrator; it does not replace them or the Member 2/3 components.
 
-## Start
+## Start the interface
 
-From PowerShell or a Linux shell, run from `red/member1`:
+From PowerShell or a Linux shell, change to `red/member1` and run:
 
 ```text
 python -m pip install -r requirements.txt
 python operator_app.py
 ```
 
-Open `http://127.0.0.1:8765`. The HTTP server binds to loopback only. Use `python operator_app.py --no-browser` for a presentation host that should not open a browser, and `--port 8766` if the default port is already occupied. Python 3.10 or later is required. No new Python package is needed for the UI; replay processing uses the existing requirements.
+Open `http://127.0.0.1:8765`. The server binds to loopback only. Use `python operator_app.py --no-browser` to suppress automatic browser launch, or `python operator_app.py --port 8766` to choose another local port. Python 3.10 or later is required.
 
-## Data flow and project tree
+## Interface map
+
+| Section | What the operator can do |
+|---|---|
+| Overview | Review artifact-backed experiment, event, dataset, quality, and export counts; jump to readiness checks, scenarios, or reports. |
+| Laboratory | Read the configured loopback scope and inspect individual environment, directory, service, and capture checks. |
+| Scenarios | Inspect S0_BENIGN, S1_RECON, and S2_FAILED_AUTH; open matching evidence; replay the committed sample; on a supported Linux host, request a guarded scenario run or full plan. |
+| Experiment monitor | Follow the current or most recent UI operation, its method, progress, result, errors, and generated events. |
+| Telemetry explorer | Select a session, filter/search/sort/page normalized events, then inspect its raw source and ground-truth join. |
+| Processing pipeline | Review the schema and transformations that create normalized observations, summaries, and quality outputs. |
+| Ground truth | Review event and run labels separately from model features. |
+| Datasets & quality | Inspect per-session dataset size, class balance, and the actual quality report. |
+| Reports & exports | Create an HTML experiment report and download allowlisted evidence copies. |
+| Demonstration mode | Follow a guided walkthrough that links to the same data-backed screens. |
+
+The navigation stays labeled at small screen sizes in a slide-out menu. Keyboard users can skip to the page content, tab through controls, see focus outlines, and press Escape to close the navigation or approval dialog. Tables can scroll horizontally on narrow screens. Status colors are paired with text labels.
+
+## Recommended demonstration
+
+1. Start at **Overview**. Explain that the displayed figures are read from the indexed project artifacts.
+2. Open **Laboratory** and run environment validation. Review the loopback address and each readiness result.
+3. Open **Scenarios** and inspect all three approved classes. The evidence selector is useful for comparing the larger `session_main` dataset with the committed sample.
+4. On Windows, choose **Replay verified sample through pipeline**. This creates a new `gui_replay_*` session from the committed sample and invokes the existing pipeline; it sends no network traffic. On Linux with capture support, use the named-operator confirmation to request a catalogued controlled run or the full approved plan.
+5. Follow the operation in **Experiment monitor**. Read the method badge to distinguish trace replay from controlled loopback execution.
+6. Open **Telemetry explorer**, filter by scenario or event type, then select an event to compare its normalized fields, matched raw record, and separate ground truth.
+7. Visit **Processing pipeline**, **Ground truth**, and **Datasets & quality** to explain how observations are transformed, labeled, and checked.
+8. Use **Reports & exports** to create the HTML report and download selected evidence.
+
+## Guided walkthrough, task results, and terminology help
+
+The **Demonstration mode** page is an eight-step wizard. It saves the current step and completed actions in the browser tab, and only enables **Next** after the current step action is complete. It shows a return-to-walkthrough banner while you inspect the linked lab, telemetry, processing, and dataset pages. Use **Restart walkthrough** to begin again or **Exit walkthrough** to leave the guided path.
+
+The **Experiment monitor** retains the latest operation card after completion and after navigation to another section. The browser tab saves the last task ID and requests its status again after a page reload while the operator server is running. Task status itself is held in server memory; restarting the server clears that transient status. Processed evidence remains in the session artifact directories and can still be inspected from the experiment list.
+
+Click an underlined term or its circular information icon to open a concise definition. **Glossary** opens a searchable list covering the scenario labels, data-quality terms, capture concepts, event fields, and run-level metrics. These explanations clarify displayed values without changing the underlying dataset.
+
+## How evidence is organized
 
 ```text
-operator_ui.html                 Browser UI; local API calls only
-operator_app.py                  Loopback HTTP API, safe artifact indexing and job status
-lab/scripts/isolation.py         Existing environment and scope checks
-collection/normalization/pipeline.py
-                                 Existing raw → events → labels → quality outputs
-data/samples/{raw,ground_truth,processed}/session_sample/
-                                 Committed replay fixture (source remains read-only in GUI replay)
-data/raw/<experiment>/           Original experiment raw evidence
-data/ground_truth/<experiment>/  Runs and event/run labels
-data/processed/<experiment>/     Normalized events, summaries, card and quality report
-data/exports/                    Explicit copies created by the export/report action
+operator_ui.html                   Browser interface and local API client
+operator_app.py                    Loopback HTTP API and UI job coordinator
+lab/scripts/isolation.py           Existing environment and scope checks
+lab/scripts/run_lab.py             Approved live scenario orchestrator
+collection/normalization/pipeline.py Existing parse, normalize, label, and quality pipeline
+data/samples/{raw,ground_truth,processed}/session_sample/  Committed replay source and outputs
+data/raw/<session>/                Original session PCAP and application JSONL
+data/ground_truth/<session>/       Run manifest and event/run labels
+ data/processed/<session>/          Normalized events, observations, summaries, card, quality report
+data/exports/                      Explicit report and evidence copies made by the UI
 ```
 
-The UI indexes processed sessions under `data/processed/` and the committed fixture under `data/samples/processed/`. Ground truth is joined by `event_id` for display only. Model-observation exports remain leakage-free. Event detail links application events to JSONL records and TCP flow events to packet headers by tuple and time; payloads are not retained by the capture.
+The UI indexes sessions from processed artifacts. Ground truth is joined by `event_id` only for display; it remains separate from model-observation exports. Event detail maps application events to JSONL records and TCP flows to packet headers by tuple and time. Captures contain headers only; payloads are not retained.
 
-## Workflows
+A replay creates a fresh `gui_replay_*` session under raw, ground-truth, and processed data roots. It does not replace the committed sample. These outputs are evidence and are intentionally preserved. Review and stage any generated session files deliberately before delivery; the UI does not automatically delete them.
 
-- **Laboratory:** checks configured loopback scope, packet-capture capability, local service reachability and project data-directory read/write access. A service reported “not listening” means no simulator is currently running; replay does not require it.
-- **Scenarios:** inspect S0_BENIGN, S1_RECON and S2_FAILED_AUTH against existing labels. On Linux with AF_PACKET, each scenario has a controlled-run action that asks for an approving operator name, checks isolation, and invokes `lab/scripts/run_lab.py` for that category's approved variants once. The full-plan action invokes the existing orchestrator for all 12 variants × 5 repetitions. On Windows or any host without AF_PACKET, use replay. Replay copies the committed sample into a unique `gui_replay_*` raw/truth session and invokes the existing pipeline; it sends no network traffic and does not replace the source sample.
-- **Telemetry:** filter by experiment, scenario, type, source and timestamp; search, sort and paginate; select a row to compare the normalized event to its matched raw source and ground truth.
-- **Processing:** replay uses the GUI's processing action; a controlled live run calls the existing orchestrator then the same normalization pipeline. Generated status is held in memory while the job runs; completed output remains in the normal raw, ground-truth and processed session tree and appears in the session index.
-- **Quality and exports:** display the pipeline's real quality report. Export copies an allowlisted file to `data/exports/`; report generation creates an HTML summary there. Original evidence is not modified by either action.
-- **Demonstration mode:** follow the guided steps and use their links to open the live data views. It uses the same backend and artifacts as the rest of the UI.
+## Execution methods and quality expectations
 
-A single-category controlled run is useful to demonstrate one scenario; its quality gate will normally fail because other classes are absent and it has fewer than 60 runs. Use the full approved plan for a balanced, quality-gated collection. The committed replay fixture has 12 independent runs, so the project quality gate correctly flags the minimum-60-run criterion. A gate failure is shown as a quality finding, not as a processing failure. Existing `session_main` is the larger verified dataset; inspect its own quality report for its status.
+- **Trace replay** copies the supplied sample to a new session and processes the copy. It is reproducible, creates no new traffic, and must be described as replay rather than a live run.
+- **Controlled execution** invokes the existing orchestrator against the configured simulator on `127.0.0.1`. It requires an operator name, platform capture support, available services/ports, and successful isolation checks. The UI does not accept a target address.
+- **Scenario-scoped execution** runs the selected scenario's approved variants once. It is helpful for an individual demonstration but normally cannot pass the complete dataset gate.
+- **Full-plan execution** runs 12 approved variants five times (60 independent runs). A complete Linux capture and successful processing are needed to pass the dataset gate.
+
+The committed sample has 12 independent runs and is meant for replay and compatibility checks. Its quality report can correctly flag a minimum-run threshold. A gate finding is not the same as a processing failure. Inspect each session's own report rather than assuming status from another session.
 
 ## Platform and safety
 
-Native Windows does not provide the project's Linux `AF_PACKET` capture. The UI reports this and supports trace replay. On Linux, UI live collection requires a named operator, performs isolation checks, and delegates to the established `lab/scripts/run_lab.py`; it only targets the configured loopback simulator. The UI does not accept target addresses. The existing CLI and Linux/WSL instructions in the repository README remain available.
+The lab target is `127.0.0.1`; configured ports and connection limits are in `lab/configuration/lab.json`. The UI binds to `127.0.0.1`, rejects cross-origin POST requests, validates session IDs and export names, and constrains downloads to `data/exports/`. It delegates supported live work to the established isolation checks and orchestrator.
 
-All read paths are selected from the project's known data roots, experiment IDs are validated, exported filenames are allowlisted, download paths are constrained to `data/exports`, and cross-origin POST requests are rejected.
+Native Windows does not provide the project's Linux `AF_PACKET` capture, so use replay there. Linux live actions are shown only when the platform/capture checks report support. Existing Windows PowerShell and WSL workflows remain in the repository README. Do not widen the authorized target or port scope for a demonstration.
+
+## Troubleshooting
+
+| Symptom | What to check |
+|---|---|
+| Page reports a connection error | Confirm `operator_app.py` is still running and visit the same local port shown in the terminal. |
+| Port 8765 is already in use | Restart with `python operator_app.py --port 8766`. |
+| A local simulator service is not listening | This is expected when the lab is stopped. Replay does not need the simulator. |
+| Live controls are absent | Check the platform and AF_PACKET status on the Laboratory page; use replay when unavailable. |
+| A quality gate reports issues | Read the selected session's quality report. Small sample or single-scenario runs are not expected to meet the full 60-run threshold. |
+| An experiment does not appear in the session list | Check its task result in Experiment monitor and confirm that the processing pipeline completed. |
 
 ## Validation
 
-Run the existing and operator integration tests from `red/member1`:
+Run tests from `red/member1`:
 
 ```text
 python -m pytest -q
 ```
 
-The operator tests check artifact-backed overview counts, ground-truth joins, filtering and pagination, raw-source mapping for app/pcap events, local lab configuration and path/file allowlists.
+The operator integration tests cover artifact-backed counts, ground-truth joins, filters and pagination, raw event mapping, loopback readiness, session/export allowlists, and live-platform gating. The broader suite covers schemas, pipeline behavior, isolation and reproducibility. Live packet capture requires Linux `AF_PACKET`; it is skipped where that capability is unavailable.

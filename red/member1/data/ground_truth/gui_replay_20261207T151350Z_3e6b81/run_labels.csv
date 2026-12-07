@@ -1,0 +1,13 @@
+run_id,scenario_id,variant,label
+run_0000,S1_RECON,service_probe,reconnaissance
+run_0001,S2_FAILED_AUTH,connect_and_drop,failed_authentication
+run_0002,S0_BENIGN,health_check,benign
+run_0003,S2_FAILED_AUTH,slow_failed,failed_authentication
+run_0004,S2_FAILED_AUTH,single_account_repeat,failed_authentication
+run_0005,S1_RECON,narrow_sweep,reconnaissance
+run_0006,S2_FAILED_AUTH,multi_account_spray,failed_authentication
+run_0007,S0_BENIGN,valid_login_session,benign
+run_0008,S0_BENIGN,web_browsing,benign
+run_0009,S1_RECON,slow_sweep,reconnaissance
+run_0010,S0_BENIGN,mixed_routine,benign
+run_0011,S1_RECON,wide_random,reconnaissance
