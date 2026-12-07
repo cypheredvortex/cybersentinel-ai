@@ -1,0 +1,133 @@
+{
+ "runs": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:49:29.730192Z",
+   "end_utc": "2026-12-06T06:49:32.154253Z",
+   "attempts": 24,
+   "client_ports": [
+    41095,
+    53991,
+    59523,
+    60093,
+    33015,
+    43189,
+    53245,
+    37547,
+    36693,
+    47963,
+    46771,
+    42525,
+    49083,
+    45169,
+    49299,
+    49509,
+    43213,
+    38115,
+    38847,
+    58743,
+    46927,
+    42345,
+    37637,
+    45043
+   ]
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:49:32.204460Z",
+   "end_utc": "2026-12-06T06:49:32.207456Z",
+   "attempts": 15,
+   "client_ports": [
+    45563,
+    34705,
+    40697,
+    40337,
+    40475,
+    50717,
+    46547,
+    43301,
+    37673,
+    54137,
+    44289,
+    45207,
+    42703,
+    45175,
+    33725
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:49:32.257649Z",
+   "end_utc": "2026-12-06T06:49:37.154372Z",
+   "attempts": 8,
+   "client_ports": [
+    60551,
+    42525,
+    48905,
+    46725,
+    48223,
+    54291,
+    43873,
+    47225
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:49:37.204601Z",
+   "end_utc": "2026-12-06T06:49:41.557226Z",
+   "attempts": 8,
+   "client_ports": [
+    41829,
+    45815,
+    36611,
+    59885,
+    49693,
+    40255,
+    59563,
+    44113
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "attempts": 24,
+   "failures_observed": 24,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 24.0
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "attempts": 15,
+   "failures_observed": 15,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 15.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.94SVN scan initiated Sun Dec  6 06:50:56 2026 as: nmap -sT -sV -&#45;version-intensity 0 -Pn -n -T4 -&#45;max-retries 1 -&#45;host-timeout 60s -p 11021,11022,11080,11110,11143,11389,11433,11443,11445,11521,11900,12000,12001,12053,12080,12081,12121,12122,12222,12223,12443,12500,12800,12900,13000,13001,13080,13111,13306,13307,13333,13389,13443,13500,13600,13700,13800,13900,13950,13999 -oX /home/claude/proj/dataset/raw_recon/host_0127/nmap.xml 127.0.10.127 -->
+<nmaprun scanner="nmap" args="nmap -sT -sV -&#45;version-intensity 0 -Pn -n -T4 -&#45;max-retries 1 -&#45;host-timeout 60s -p 11021,11022,11080,11110,11143,11389,11433,11443,11445,11521,11900,12000,12001,12053,12080,12081,12121,12122,12222,12223,12443,12500,12800,12900,13000,13001,13080,13111,13306,13307,13333,13389,13443,13500,13600,13700,13800,13900,13950,13999 -oX /home/claude/proj/dataset/raw_recon/host_0127/nmap.xml 127.0.10.127" start="1796539856" startstr="Sun Dec  6 06:50:56 2026" version="7.94SVN" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="40" services="11021-11022,11080,11110,11143,11389,11433,11443,11445,11521,11900,12000-12001,12053,12080-12081,12121-12122,12222-12223,12443,12500,12800,12900,13000-13001,13080,13111,13306-13307,13333,13389,13443,13500,13600,13700,13800,13900,13950,13999"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<host starttime="1796539856" endtime="1796539860"><status state="up" reason="user-set" reason_ttl="0"/>
+<address addr="127.0.10.127" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="37">
+<extrareasons reason="conn-refused" count="37" proto="tcp" ports="11021-11022,11080,11110,11143,11389,11433,11443,11445,11521,11900,12000-12001,12053,12081,12122,12222-12223,12443,12500,12800,12900,13000-13001,13080,13111,13307,13333,13389,13443,13500,13600,13700,13800,13900,13950,13999"/>
+</extraports>
+<port protocol="tcp" portid="12080"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="tcpwrapped" method="probed" conf="8"/></port>
+<port protocol="tcp" portid="12121"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="ftp" method="probed" conf="10"/></port>
+<port protocol="tcp" portid="13306"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="unknown" servicefp="SF-Port13306-TCP:V=7.94SVN%I=0%D=12/6%Time=6B1505D2%P=x86_64-pc-linux-gnu%r(NULL,15,&quot;SimDB-8\.0\x20handshake\r\n&quot;);" method="table" conf="3"/></port>
+</ports>
+<times srtt="21" rttvar="14" to="100000"/>
+</host>
+<runstats><finished time="1796539860" timestr="Sun Dec  6 06:51:00 2026" summary="Nmap done at Sun Dec  6 06:51:00 2026; 1 IP address (1 host up) scanned in 4.14 seconds" elapsed="4.14" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

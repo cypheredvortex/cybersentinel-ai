@@ -1,0 +1,1080 @@
+[
+ {
+  "host_id": "host_0001",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0002",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0003",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0004",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0005",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0006",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0007",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0008",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0009",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0010",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0011",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0012",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0013",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0014",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0015",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0016",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": -4.0
+ },
+ {
+  "host_id": "host_0017",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0018",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0019",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0020",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0021",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0022",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0023",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0024",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0025",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0026",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0027",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0028",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0029",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0030",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0031",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0032",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0033",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0034",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0035",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0036",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0037",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0038",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0039",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0040",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0041",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0042",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0043",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0044",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0045",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0046",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0047",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0048",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0049",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0050",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0051",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0052",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0053",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0054",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0055",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0056",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0057",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0058",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0059",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0060",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0061",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0062",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": -4.0
+ },
+ {
+  "host_id": "host_0063",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0064",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0065",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0066",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0067",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0068",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0069",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0070",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0071",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0072",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0073",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0074",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0075",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0076",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0077",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0078",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0079",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0080",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0081",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0082",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": -4.0
+ },
+ {
+  "host_id": "host_0083",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0084",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0085",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0086",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0087",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0088",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0089",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0090",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0091",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0092",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0093",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0094",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0095",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0096",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0097",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0098",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0099",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0100",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0101",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0102",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0103",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0104",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": -4.0
+ },
+ {
+  "host_id": "host_0105",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0106",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0107",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0108",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0109",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0110",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0111",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0112",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0113",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0114",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0115",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0116",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0117",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0118",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0119",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0120",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0121",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0122",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0123",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0124",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0125",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": -4.0
+ },
+ {
+  "host_id": "host_0126",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0127",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0128",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0129",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0130",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0131",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0132",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0133",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0134",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0135",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0136",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0137",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0138",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0139",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0140",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0141",
+  "target_scenario": "slow_failed@ftp_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ftp_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0142",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0143",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0144",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0145",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0146",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0147",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0148",
+  "target_scenario": "single_account_repeat@ssh_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ssh_sim",
+  "target_best_score": 15.0
+ },
+ {
+  "host_id": "host_0149",
+  "target_scenario": "slow_failed@ssh_sim",
+  "target_variant": "slow_failed",
+  "target_service": "ssh_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0150",
+  "target_scenario": "slow_failed@http_sim",
+  "target_variant": "slow_failed",
+  "target_service": "http_sim",
+  "target_best_score": 8.0
+ },
+ {
+  "host_id": "host_0151",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0152",
+  "target_scenario": "no_scenario_recommended",
+  "target_variant": "none",
+  "target_service": "none",
+  "target_best_score": 0.0
+ },
+ {
+  "host_id": "host_0153",
+  "target_scenario": "multi_account_spray@http_sim",
+  "target_variant": "multi_account_spray",
+  "target_service": "http_sim",
+  "target_best_score": 24.0
+ },
+ {
+  "host_id": "host_0154",
+  "target_scenario": "single_account_repeat@ftp_sim",
+  "target_variant": "single_account_repeat",
+  "target_service": "ftp_sim",
+  "target_best_score": 15.0
+ }
+]

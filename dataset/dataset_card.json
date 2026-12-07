@@ -1,0 +1,47 @@
+{
+  "dataset_name": "CyberSentinel recon -> scenario recommendation",
+  "dataset_version": "1.0.0",
+  "generation_date_utc": "2026-12-06",
+  "hosts": 154,
+  "features": 17,
+  "classes": [
+    "multi_account_spray@http_sim",
+    "single_account_repeat@ssh_sim",
+    "single_account_repeat@ftp_sim",
+    "slow_failed@ssh_sim",
+    "slow_failed@http_sim",
+    "slow_failed@ftp_sim",
+    "no_scenario_recommended"
+  ],
+  "class_distribution": {
+    "slow_failed@ssh_sim": 22,
+    "single_account_repeat@ftp_sim": 22,
+    "multi_account_spray@http_sim": 22,
+    "slow_failed@http_sim": 22,
+    "single_account_repeat@ssh_sim": 22,
+    "slow_failed@ftp_sim": 22,
+    "no_scenario_recommended": 22
+  },
+  "split_counts": {
+    "train": 107,
+    "test": 24,
+    "validation": 23
+  },
+  "quality_gate_passed": true,
+  "recon_tool": "nmap 7.94SVN",
+  "label_method": "approved S2 variants executed against each simulated host; best = highest (failures - 0.5*wasted) > 0, ties by documented priority",
+  "tie_break_priority": [
+    "multi_account_spray@http_sim",
+    "single_account_repeat@ssh_sim",
+    "single_account_repeat@ftp_sim",
+    "slow_failed@ssh_sim",
+    "slow_failed@http_sim",
+    "slow_failed@ftp_sim"
+  ],
+  "waste_penalty": 0.5,
+  "attempts_per_variant": {
+    "single_account_repeat": 15,
+    "multi_account_spray": 24,
+    "slow_failed": 8
+  }
+}

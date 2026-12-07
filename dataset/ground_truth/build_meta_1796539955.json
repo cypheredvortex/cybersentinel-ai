@@ -1,0 +1,10 @@
+{
+ "approved_by": "project owner (chat approval 2026-12-06: recommendation dataset)",
+ "seed": 2026,
+ "hosts_requested": 1,
+ "hosts_completed": 1,
+ "failed": [],
+ "scanner": "nmap",
+ "elapsed_s": 22.5,
+ "isolation_precheck": true
+}

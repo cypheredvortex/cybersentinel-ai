@@ -1,0 +1,108 @@
+{"event": "http_request", "host_ip": "127.0.10.92", "http_status": 200, "peer_addr": "127.0.0.1", "peer_port": 33679, "service": "http_sim", "ts": "2026-12-06T06:49:24.946992Z"}
+{"event": "http_request", "host_ip": "127.0.10.92", "http_status": 200, "peer_addr": "127.0.0.1", "peer_port": 42981, "service": "http_sim", "ts": "2026-12-06T06:49:24.989993Z"}
+{"event": "http_request", "host_ip": "127.0.10.92", "http_status": 200, "peer_addr": "127.0.0.1", "peer_port": 38455, "service": "http_sim", "ts": "2026-12-06T06:49:25.000837Z"}
+{"event": "http_request", "host_ip": "127.0.10.92", "http_status": 200, "peer_addr": "127.0.0.1", "peer_port": 55479, "service": "http_sim", "ts": "2026-12-06T06:49:25.011670Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 34067, "service": "http_sim", "ts": "2026-12-06T06:49:25.012230Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 52087, "service": "http_sim", "ts": "2026-12-06T06:49:25.012464Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55449, "service": "http_sim", "ts": "2026-12-06T06:49:25.012689Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 47829, "service": "http_sim", "ts": "2026-12-06T06:49:25.012881Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56637, "service": "http_sim", "ts": "2026-12-06T06:49:25.013054Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56499, "service": "http_sim", "ts": "2026-12-06T06:49:25.013260Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 37981, "service": "http_sim", "ts": "2026-12-06T06:49:25.013494Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 52267, "service": "http_sim", "ts": "2026-12-06T06:49:25.013772Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 42685, "service": "http_sim", "ts": "2026-12-06T06:49:25.013941Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 59407, "service": "http_sim", "ts": "2026-12-06T06:49:25.014097Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56467, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.066980Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 57509, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067205Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38337, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067335Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 35547, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067452Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46225, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067572Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 52559, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067773Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 52713, "service": "ftp_sim", "ts": "2026-12-06T06:49:25.067892Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41141, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.102562Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 35773, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.102832Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 60377, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.102969Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 40599, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.103114Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 44747, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.103380Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 54941, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.103685Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 59677, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.105759Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53011, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.106014Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 54795, "service": "ssh_sim", "ts": "2026-12-06T06:49:25.106212Z"}
+{"account": "f376f5b3cd79", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 47751, "service": "http_sim", "ts": "2026-12-06T06:49:26.267194Z"}
+{"account": "f376f5b3cd79", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 52881, "service": "http_sim", "ts": "2026-12-06T06:49:26.378536Z"}
+{"account": "f376f5b3cd79", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 42019, "service": "http_sim", "ts": "2026-12-06T06:49:26.489519Z"}
+{"account": "2c05beef6655", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 58771, "service": "http_sim", "ts": "2026-12-06T06:49:26.600533Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 33111, "service": "http_sim", "ts": "2026-12-06T06:49:26.701138Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 51055, "service": "http_sim", "ts": "2026-12-06T06:49:26.801942Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 59603, "service": "http_sim", "ts": "2026-12-06T06:49:26.902890Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 47401, "service": "http_sim", "ts": "2026-12-06T06:49:27.003729Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 51337, "service": "http_sim", "ts": "2026-12-06T06:49:27.104494Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 58519, "service": "http_sim", "ts": "2026-12-06T06:49:27.210110Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53709, "service": "http_sim", "ts": "2026-12-06T06:49:27.311961Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53571, "service": "http_sim", "ts": "2026-12-06T06:49:27.412651Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55937, "service": "http_sim", "ts": "2026-12-06T06:49:27.513115Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53467, "service": "http_sim", "ts": "2026-12-06T06:49:27.613803Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 34821, "service": "http_sim", "ts": "2026-12-06T06:49:27.714561Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 47371, "service": "http_sim", "ts": "2026-12-06T06:49:27.815639Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46669, "service": "http_sim", "ts": "2026-12-06T06:49:27.916612Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 40439, "service": "http_sim", "ts": "2026-12-06T06:49:28.017279Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55589, "service": "http_sim", "ts": "2026-12-06T06:49:28.118022Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 33563, "service": "http_sim", "ts": "2026-12-06T06:49:28.221625Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 35879, "service": "http_sim", "ts": "2026-12-06T06:49:28.322459Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 35703, "service": "http_sim", "ts": "2026-12-06T06:49:28.423285Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56113, "service": "http_sim", "ts": "2026-12-06T06:49:28.524032Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38343, "service": "http_sim", "ts": "2026-12-06T06:49:28.624699Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56131, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.886091Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53019, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.896828Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41399, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.907364Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41163, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.918028Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46435, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.918385Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41021, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.918559Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 33499, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.918780Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41431, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.918923Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46907, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919107Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55025, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919256Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55565, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919373Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 51913, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919495Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 34881, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919648Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 39355, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919785Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 43671, "service": "ssh_sim", "ts": "2026-12-06T06:49:29.919894Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 43437, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.083965Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 33839, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.094385Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 41903, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.104896Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38015, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.115381Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 50105, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.125873Z"}
+{"account": "eaeb0086a3c6", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 58817, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.136384Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38009, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.136729Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46265, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.137066Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 46267, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.137372Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 45587, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.137841Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 49229, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.138119Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38053, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.138354Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 53559, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.138716Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56925, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.139023Z"}
+{"event": "throttled", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 49579, "service": "ftp_sim", "ts": "2026-12-06T06:49:31.139300Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 51741, "service": "ssh_sim", "ts": "2026-12-06T06:49:32.302244Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 38285, "service": "ssh_sim", "ts": "2026-12-06T06:49:32.720849Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 45763, "service": "ssh_sim", "ts": "2026-12-06T06:49:33.411851Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 58471, "service": "ssh_sim", "ts": "2026-12-06T06:49:33.940533Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 39429, "service": "ssh_sim", "ts": "2026-12-06T06:49:34.526164Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 60371, "service": "ssh_sim", "ts": "2026-12-06T06:49:35.293872Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 57575, "service": "ssh_sim", "ts": "2026-12-06T06:49:36.072578Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 44291, "service": "ssh_sim", "ts": "2026-12-06T06:49:36.648315Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 59085, "service": "http_sim", "ts": "2026-12-06T06:49:38.288984Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 60225, "service": "http_sim", "ts": "2026-12-06T06:49:39.072398Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 38997, "service": "http_sim", "ts": "2026-12-06T06:49:39.701635Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 34585, "service": "http_sim", "ts": "2026-12-06T06:49:40.356803Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 47131, "service": "http_sim", "ts": "2026-12-06T06:49:40.811961Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 50445, "service": "http_sim", "ts": "2026-12-06T06:49:41.320243Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 44217, "service": "http_sim", "ts": "2026-12-06T06:49:42.050494Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "http_status": 401, "peer_addr": "127.0.0.1", "peer_port": 47439, "service": "http_sim", "ts": "2026-12-06T06:49:42.734098Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 35721, "service": "ftp_sim", "ts": "2026-12-06T06:49:44.415913Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 58843, "service": "ftp_sim", "ts": "2026-12-06T06:49:44.851749Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 40701, "service": "ftp_sim", "ts": "2026-12-06T06:49:45.562159Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 54257, "service": "ftp_sim", "ts": "2026-12-06T06:49:46.029317Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 56559, "service": "ftp_sim", "ts": "2026-12-06T06:49:46.637264Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 60153, "service": "ftp_sim", "ts": "2026-12-06T06:49:47.250717Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 55639, "service": "ftp_sim", "ts": "2026-12-06T06:49:47.796409Z"}
+{"account": "92193ca80f14", "auth_result": "failure", "event": "auth_attempt", "host_ip": "127.0.10.92", "peer_addr": "127.0.0.1", "peer_port": 34505, "service": "ftp_sim", "ts": "2026-12-06T06:49:48.272808Z"}

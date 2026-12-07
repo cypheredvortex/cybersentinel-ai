@@ -1,0 +1,74 @@
+{
+ "runs": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:50:20.540351Z",
+   "end_utc": "2026-12-06T06:50:22.968205Z",
+   "attempts": 24,
+   "client_ports": [
+    33317,
+    44383,
+    49847,
+    44917,
+    38209,
+    44977,
+    39221,
+    54253,
+    36987,
+    56739,
+    48043,
+    57937,
+    35315,
+    37563,
+    37771,
+    48923,
+    39269,
+    39967,
+    41721,
+    59107,
+    57659,
+    59347,
+    54887,
+    51799
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:50:23.018780Z",
+   "end_utc": "2026-12-06T06:50:27.972032Z",
+   "attempts": 8,
+   "client_ports": [
+    57885,
+    58683,
+    37699,
+    41723,
+    52233,
+    60523,
+    39481,
+    40925
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "attempts": 24,
+   "failures_observed": 24,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 24.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

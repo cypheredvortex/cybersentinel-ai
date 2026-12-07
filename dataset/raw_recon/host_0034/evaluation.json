@@ -1,0 +1,133 @@
+{
+ "runs": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:47:20.924715Z",
+   "end_utc": "2026-12-06T06:47:23.458255Z",
+   "attempts": 24,
+   "client_ports": [
+    42921,
+    48373,
+    46971,
+    48115,
+    60605,
+    46393,
+    49357,
+    45809,
+    48829,
+    52939,
+    49191,
+    36119,
+    39855,
+    44771,
+    50189,
+    33109,
+    45123,
+    55025,
+    53589,
+    49107,
+    48099,
+    40061,
+    50435,
+    38237
+   ]
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:47:24.608464Z",
+   "end_utc": "2026-12-06T06:47:24.771501Z",
+   "attempts": 15,
+   "client_ports": [
+    45819,
+    49311,
+    43359,
+    59341,
+    56319,
+    50731,
+    43901,
+    55067,
+    37293,
+    55757,
+    36795,
+    42495,
+    55253,
+    52731,
+    37969
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:47:25.921744Z",
+   "end_utc": "2026-12-06T06:47:30.639098Z",
+   "attempts": 8,
+   "client_ports": [
+    43041,
+    32941,
+    51109,
+    55813,
+    43475,
+    57967,
+    33187,
+    44451
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:47:31.789296Z",
+   "end_utc": "2026-12-06T06:47:36.660262Z",
+   "attempts": 8,
+   "client_ports": [
+    33745,
+    51533,
+    56265,
+    52763,
+    37725,
+    38827,
+    33315,
+    41979
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "attempts": 24,
+   "failures_observed": 0,
+   "throttled_connections": 20,
+   "wasted_attempts": 24,
+   "score": -12.0
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "attempts": 15,
+   "failures_observed": 6,
+   "throttled_connections": 9,
+   "wasted_attempts": 9,
+   "score": 1.5
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "attempts": 8,
+   "failures_observed": 0,
+   "throttled_connections": 0,
+   "wasted_attempts": 8,
+   "score": -4.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

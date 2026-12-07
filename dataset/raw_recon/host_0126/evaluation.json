@@ -1,0 +1,65 @@
+{
+ "runs": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:51:01.318254Z",
+   "end_utc": "2026-12-06T06:51:01.322301Z",
+   "attempts": 15,
+   "client_ports": [
+    35745,
+    48165,
+    56097,
+    56557,
+    39907,
+    49321,
+    54997,
+    38503,
+    53645,
+    33009,
+    45861,
+    43953,
+    59037,
+    40615,
+    35165
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:51:01.372501Z",
+   "end_utc": "2026-12-06T06:51:06.672066Z",
+   "attempts": 8,
+   "client_ports": [
+    51195,
+    47099,
+    41865,
+    37717,
+    55641,
+    34629,
+    52427,
+    50181
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "attempts": 15,
+   "failures_observed": 15,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 15.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

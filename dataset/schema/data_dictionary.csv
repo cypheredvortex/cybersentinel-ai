@@ -1,0 +1,21 @@
+field,type,unit,description,mandatory,missing_value_policy,model_feature
+host_id,string,none,Opaque host key (ids assigned after shuffling; carries no label),True,never missing,False
+scan_tool,string,none,Reconnaissance tool and version that produced the port data,True,never missing,False
+scan_duration_s,number,seconds,Wall-clock duration of the scan as reported by the tool,True,never missing,True
+n_scanned_ports,integer,ports,Number of ports probed (constant in this dataset),True,never missing,False
+n_open_ports,integer,ports,Ports reported open,True,never missing,True
+n_closed_ports,integer,ports,Ports reported closed (explicit + collapsed 'extraports'),True,never missing,True
+port_12080_open,boolean,none,Port 12080 reported open,True,never missing,True
+port_12121_open,boolean,none,Port 12121 reported open,True,never missing,True
+port_12222_open,boolean,none,Port 12222 reported open,True,never missing,True
+port_13306_open,boolean,none,Port 13306 reported open,True,never missing,True
+ssh_product,string,category,"Product string from the SSH-style banner, 'none' if no such service",True,'none' when absent,True
+http_product,string,category,"Server header of the HTTP-style service, 'none' if absent",True,'none' when absent,True
+ftp_product,string,category,"Product string from the FTP-style banner, 'none' if absent",True,'none' when absent,True
+db_product,string,category,"Product string from the DB-style banner, 'none' if absent",True,'none' when absent,True
+http_login_page_status,integer|null,HTTP status,Status of GET /login on the HTTP service,False,null when no HTTP service,True
+burst_answered_ratio_ssh,number|null,ratio 0-1,Share of 12 rapid connections answered by the SSH-style service (rate-limit probe),False,null when service absent,True
+burst_answered_ratio_http,number|null,ratio 0-1,Same for the HTTP-style service,False,null when service absent,True
+burst_answered_ratio_ftp,number|null,ratio 0-1,Same for the FTP-style service,False,null when service absent,True
+mean_banner_latency_ms,number|null,milliseconds,Mean time to first response byte over classified open ports,False,null when no open port answered,True
+mean_burst_latency_ms,number|null,milliseconds,Mean response latency during the burst probe,False,null when no burst answered,True

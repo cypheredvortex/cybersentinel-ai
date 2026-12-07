@@ -1,0 +1,65 @@
+{
+ "runs": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:46:58.650767Z",
+   "end_utc": "2026-12-06T06:46:58.657564Z",
+   "attempts": 15,
+   "client_ports": [
+    40407,
+    47547,
+    46743,
+    37837,
+    58227,
+    34063,
+    46371,
+    48487,
+    47173,
+    42909,
+    36701,
+    45087,
+    41665,
+    38345,
+    60695
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:46:59.807831Z",
+   "end_utc": "2026-12-06T06:47:04.556865Z",
+   "attempts": 8,
+   "client_ports": [
+    46363,
+    40937,
+    35549,
+    57887,
+    56539,
+    42433,
+    44437,
+    45411
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "attempts": 15,
+   "failures_observed": 6,
+   "throttled_connections": 9,
+   "wasted_attempts": 9,
+   "score": 1.5
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

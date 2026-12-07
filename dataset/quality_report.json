@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "issues": [],
+  "checks": {
+    "schema_violations": 0,
+    "hosts_assembled": 154,
+    "hosts_quarantined": 0,
+    "class_distribution": {
+      "slow_failed@ssh_sim": 22,
+      "single_account_repeat@ftp_sim": 22,
+      "multi_account_spray@http_sim": 22,
+      "slow_failed@http_sim": 22,
+      "single_account_repeat@ssh_sim": 22,
+      "slow_failed@ftp_sim": 22,
+      "no_scenario_recommended": 22
+    },
+    "leakage_findings": [],
+    "label_changes_in_host_id_order": 0.817,
+    "missing_values": {
+      "host_id": 0,
+      "scan_tool": 0,
+      "scan_duration_s": 0,
+      "n_scanned_ports": 0,
+      "n_open_ports": 0,
+      "n_closed_ports": 0,
+      "port_12080_open": 0,
+      "port_12121_open": 0,
+      "port_12222_open": 0,
+      "port_13306_open": 0,
+      "ssh_product": 0,
+      "http_product": 0,
+      "ftp_product": 0,
+      "db_product": 0,
+      "http_login_page_status": 70,
+      "burst_answered_ratio_ssh": 94,
+      "burst_answered_ratio_http": 70,
+      "burst_answered_ratio_ftp": 78,
+      "mean_banner_latency_ms": 5,
+      "mean_burst_latency_ms": 17
+    },
+    "executed_vs_analytic_label_mismatches": [],
+    "candidate_runs_deviating_from_analytic_failures": 0
+  },
+  "baseline_experiments": {
+    "majority_class_accuracy_test": 0.125,
+    "rule_baseline": {
+      "validation": {
+        "accuracy": 0.4783,
+        "macro_f1": 0.3605
+      },
+      "test": {
+        "accuracy": 0.5833,
+        "macro_f1": 0.419
+      }
+    },
+    "models": {
+      "decision_tree": {
+        "validation": {
+          "accuracy": 0.8696,
+          "macro_f1": 0.8558
+        },
+        "test": {
+          "accuracy": 0.9583,
+          "macro_f1": 0.9556
+        },
+        "cv_accuracy_mean_all_hosts": 0.9028
+      },
+      "random_forest": {
+        "validation": {
+          "accuracy": 0.8261,
+          "macro_f1": 0.798
+        },
+        "test": {
+          "accuracy": 0.875,
+          "macro_f1": 0.8484
+        },
+        "cv_accuracy_mean_all_hosts": 0.8692
+      }
+    },
+    "random_forest_top_features": {
+      "burst_answered_ratio_ftp": 0.1261,
+      "burst_answered_ratio_ssh": 0.1229,
+      "mean_burst_latency_ms": 0.1138,
+      "burst_answered_ratio_http": 0.0971,
+      "scan_duration_s": 0.0899,
+      "mean_banner_latency_ms": 0.0889
+    }
+  }
+}

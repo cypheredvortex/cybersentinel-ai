@@ -1,0 +1,124 @@
+{
+ "runs": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:46:23.051794Z",
+   "end_utc": "2026-12-06T06:46:23.054212Z",
+   "attempts": 15,
+   "client_ports": [
+    56659,
+    55637,
+    57859,
+    59555,
+    44093,
+    34489,
+    32999,
+    59411,
+    60033,
+    55841,
+    37415,
+    54435,
+    53023,
+    43005,
+    46221
+   ]
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:46:24.204386Z",
+   "end_utc": "2026-12-06T06:46:24.206979Z",
+   "attempts": 15,
+   "client_ports": [
+    37465,
+    42675,
+    41523,
+    60783,
+    50903,
+    35563,
+    34019,
+    38781,
+    38815,
+    54919,
+    49259,
+    56599,
+    46033,
+    49709,
+    60971
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:46:25.357217Z",
+   "end_utc": "2026-12-06T06:46:29.853552Z",
+   "attempts": 8,
+   "client_ports": [
+    40307,
+    59043,
+    33957,
+    50865,
+    54589,
+    60803,
+    57665,
+    50385
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:46:31.003823Z",
+   "end_utc": "2026-12-06T06:46:36.062196Z",
+   "attempts": 8,
+   "client_ports": [
+    32839,
+    53473,
+    36511,
+    57219,
+    48347,
+    32809,
+    54887,
+    55501
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "attempts": 15,
+   "failures_observed": 4,
+   "throttled_connections": 11,
+   "wasted_attempts": 11,
+   "score": -1.5
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "attempts": 15,
+   "failures_observed": 4,
+   "throttled_connections": 11,
+   "wasted_attempts": 11,
+   "score": -1.5
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}

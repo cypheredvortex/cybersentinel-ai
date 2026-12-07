@@ -1,0 +1,29 @@
+{
+ "burst": {
+  "12080": {
+   "answered": 2,
+   "class": "http",
+   "connections": 12,
+   "mean_latency_ms": 25.404
+  }
+ },
+ "classified": {
+  "12080": {
+   "answered": true,
+   "class": "http",
+   "latency_ms": 200.766,
+   "product": "SimHTTPd/1.2"
+  },
+  "13306": {
+   "answered": true,
+   "class": "db",
+   "latency_ms": 25.439,
+   "product": "SimDB-5.7"
+  }
+ },
+ "http_login_status": 200,
+ "scanner": {
+  "cmd": "nmap -sT -sV --version-intensity 0 -Pn -n -T4 --max-retries 1 --host-timeout 60s -p 11021,11022,11080,11110,11143,11389,11433,11443,11445,11521,11900,12000,12001,12053,12080,12081,12121,12122,12222,12223,12443,12500,12800,12900,13000,13001,13080,13111,13306,13307,13333,13389,13443,13500,13600,13700,13800,13900,13950,13999 -oX /home/claude/proj/dataset/raw_recon/host_0009/nmap.xml 127.0.10.9",
+  "returncode": 0
+ }
+}

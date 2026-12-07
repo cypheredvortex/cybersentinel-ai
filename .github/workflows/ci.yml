@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: System packages (nmap is the reconnaissance tool)
+        run: sudo apt-get update && sudo apt-get install -y nmap
+      - name: Python dependencies
+        run: pip install -r red/member1/requirements.txt
+      - name: Pre-flight check
+        working-directory: red/member1
+        run: python -m lab.scripts.doctor
+      - name: Tests
+        working-directory: red/member1
+        run: python -m pytest -q

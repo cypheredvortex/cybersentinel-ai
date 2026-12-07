@@ -1,0 +1,2595 @@
+{
+ "host_0001": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0001",
+  "http_login_enabled": true,
+  "ip": "127.0.10.1",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0002": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0002",
+  "http_login_enabled": false,
+  "ip": "127.0.10.2",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   }
+  }
+ },
+ "host_0003": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0003",
+  "http_login_enabled": true,
+  "ip": "127.0.10.3",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0004": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0004",
+  "http_login_enabled": true,
+  "ip": "127.0.10.4",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   }
+  }
+ },
+ "host_0005": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0005",
+  "http_login_enabled": false,
+  "ip": "127.0.10.5",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   }
+  }
+ },
+ "host_0006": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0006",
+  "http_login_enabled": true,
+  "ip": "127.0.10.6",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0007": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0007",
+  "http_login_enabled": true,
+  "ip": "127.0.10.7",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0008": {
+  "delay_ms": 10,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0008",
+  "http_login_enabled": true,
+  "ip": "127.0.10.8",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0009": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0009",
+  "http_login_enabled": true,
+  "ip": "127.0.10.9",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0010": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0010",
+  "http_login_enabled": true,
+  "ip": "127.0.10.10",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0011": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0011",
+  "http_login_enabled": true,
+  "ip": "127.0.10.11",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0012": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0012",
+  "http_login_enabled": true,
+  "ip": "127.0.10.12",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0013": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0013",
+  "http_login_enabled": false,
+  "ip": "127.0.10.13",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0014": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0014",
+  "http_login_enabled": false,
+  "ip": "127.0.10.14",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0015": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0015",
+  "http_login_enabled": true,
+  "ip": "127.0.10.15",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0016": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0016",
+  "http_login_enabled": false,
+  "ip": "127.0.10.16",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0017": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0017",
+  "http_login_enabled": true,
+  "ip": "127.0.10.17",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0018": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0018",
+  "http_login_enabled": true,
+  "ip": "127.0.10.18",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0019": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0019",
+  "http_login_enabled": true,
+  "ip": "127.0.10.19",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0020": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0020",
+  "http_login_enabled": true,
+  "ip": "127.0.10.20",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0021": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0021",
+  "http_login_enabled": false,
+  "ip": "127.0.10.21",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0022": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0022",
+  "http_login_enabled": false,
+  "ip": "127.0.10.22",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0023": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0023",
+  "http_login_enabled": true,
+  "ip": "127.0.10.23",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0024": {
+  "delay_ms": 25,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0024",
+  "http_login_enabled": true,
+  "ip": "127.0.10.24",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0025": {
+  "delay_ms": 10,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0025",
+  "http_login_enabled": true,
+  "ip": "127.0.10.25",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0026": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0026",
+  "http_login_enabled": true,
+  "ip": "127.0.10.26",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0027": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0027",
+  "http_login_enabled": true,
+  "ip": "127.0.10.27",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0028": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0028",
+  "http_login_enabled": true,
+  "ip": "127.0.10.28",
+  "services": {}
+ },
+ "host_0029": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0029",
+  "http_login_enabled": true,
+  "ip": "127.0.10.29",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0030": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0030",
+  "http_login_enabled": true,
+  "ip": "127.0.10.30",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0031": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0031",
+  "http_login_enabled": true,
+  "ip": "127.0.10.31",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   }
+  }
+ },
+ "host_0032": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0032",
+  "http_login_enabled": false,
+  "ip": "127.0.10.32",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0033": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0033",
+  "http_login_enabled": true,
+  "ip": "127.0.10.33",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0034": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0034",
+  "http_login_enabled": false,
+  "ip": "127.0.10.34",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0035": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0035",
+  "http_login_enabled": false,
+  "ip": "127.0.10.35",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0036": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0036",
+  "http_login_enabled": true,
+  "ip": "127.0.10.36",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0037": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0037",
+  "http_login_enabled": true,
+  "ip": "127.0.10.37",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   }
+  }
+ },
+ "host_0038": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0038",
+  "http_login_enabled": true,
+  "ip": "127.0.10.38",
+  "services": {}
+ },
+ "host_0039": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0039",
+  "http_login_enabled": false,
+  "ip": "127.0.10.39",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0040": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0040",
+  "http_login_enabled": true,
+  "ip": "127.0.10.40",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0041": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0041",
+  "http_login_enabled": true,
+  "ip": "127.0.10.41",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0042": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0042",
+  "http_login_enabled": true,
+  "ip": "127.0.10.42",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0043": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0043",
+  "http_login_enabled": true,
+  "ip": "127.0.10.43",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0044": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0044",
+  "http_login_enabled": false,
+  "ip": "127.0.10.44",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0045": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0045",
+  "http_login_enabled": true,
+  "ip": "127.0.10.45",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0046": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0046",
+  "http_login_enabled": true,
+  "ip": "127.0.10.46",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0047": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0047",
+  "http_login_enabled": false,
+  "ip": "127.0.10.47",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0048": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0048",
+  "http_login_enabled": true,
+  "ip": "127.0.10.48",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0049": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0049",
+  "http_login_enabled": false,
+  "ip": "127.0.10.49",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0050": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0050",
+  "http_login_enabled": true,
+  "ip": "127.0.10.50",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0051": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0051",
+  "http_login_enabled": true,
+  "ip": "127.0.10.51",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0052": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0052",
+  "http_login_enabled": true,
+  "ip": "127.0.10.52",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0053": {
+  "delay_ms": 10,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0053",
+  "http_login_enabled": true,
+  "ip": "127.0.10.53",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0054": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0054",
+  "http_login_enabled": true,
+  "ip": "127.0.10.54",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   }
+  }
+ },
+ "host_0055": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0055",
+  "http_login_enabled": true,
+  "ip": "127.0.10.55",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0056": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0056",
+  "http_login_enabled": true,
+  "ip": "127.0.10.56",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0057": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0057",
+  "http_login_enabled": true,
+  "ip": "127.0.10.57",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0058": {
+  "delay_ms": 10,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0058",
+  "http_login_enabled": true,
+  "ip": "127.0.10.58",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0059": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0059",
+  "http_login_enabled": true,
+  "ip": "127.0.10.59",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0060": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0060",
+  "http_login_enabled": true,
+  "ip": "127.0.10.60",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0061": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0061",
+  "http_login_enabled": false,
+  "ip": "127.0.10.61",
+  "services": {}
+ },
+ "host_0062": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0062",
+  "http_login_enabled": false,
+  "ip": "127.0.10.62",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0063": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0063",
+  "http_login_enabled": true,
+  "ip": "127.0.10.63",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0064": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0064",
+  "http_login_enabled": false,
+  "ip": "127.0.10.64",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0065": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0065",
+  "http_login_enabled": false,
+  "ip": "127.0.10.65",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0066": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0066",
+  "http_login_enabled": false,
+  "ip": "127.0.10.66",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0067": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0067",
+  "http_login_enabled": true,
+  "ip": "127.0.10.67",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0068": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0068",
+  "http_login_enabled": true,
+  "ip": "127.0.10.68",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0069": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0069",
+  "http_login_enabled": false,
+  "ip": "127.0.10.69",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0070": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0070",
+  "http_login_enabled": true,
+  "ip": "127.0.10.70",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0071": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0071",
+  "http_login_enabled": true,
+  "ip": "127.0.10.71",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0072": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0072",
+  "http_login_enabled": true,
+  "ip": "127.0.10.72",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0073": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0073",
+  "http_login_enabled": true,
+  "ip": "127.0.10.73",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0074": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0074",
+  "http_login_enabled": true,
+  "ip": "127.0.10.74",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0075": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0075",
+  "http_login_enabled": true,
+  "ip": "127.0.10.75",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0076": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0076",
+  "http_login_enabled": true,
+  "ip": "127.0.10.76",
+  "services": {}
+ },
+ "host_0077": {
+  "delay_ms": 10,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0077",
+  "http_login_enabled": false,
+  "ip": "127.0.10.77",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   }
+  }
+ },
+ "host_0078": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0078",
+  "http_login_enabled": true,
+  "ip": "127.0.10.78",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0079": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0079",
+  "http_login_enabled": true,
+  "ip": "127.0.10.79",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0080": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0080",
+  "http_login_enabled": true,
+  "ip": "127.0.10.80",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0081": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0081",
+  "http_login_enabled": true,
+  "ip": "127.0.10.81",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0082": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0082",
+  "http_login_enabled": false,
+  "ip": "127.0.10.82",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0083": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0083",
+  "http_login_enabled": true,
+  "ip": "127.0.10.83",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   }
+  }
+ },
+ "host_0084": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0084",
+  "http_login_enabled": true,
+  "ip": "127.0.10.84",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   }
+  }
+ },
+ "host_0085": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0085",
+  "http_login_enabled": true,
+  "ip": "127.0.10.85",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0086": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0086",
+  "http_login_enabled": true,
+  "ip": "127.0.10.86",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0087": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0087",
+  "http_login_enabled": true,
+  "ip": "127.0.10.87",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0088": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0088",
+  "http_login_enabled": true,
+  "ip": "127.0.10.88",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0089": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0089",
+  "http_login_enabled": true,
+  "ip": "127.0.10.89",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0090": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0090",
+  "http_login_enabled": true,
+  "ip": "127.0.10.90",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0091": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0091",
+  "http_login_enabled": true,
+  "ip": "127.0.10.91",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0092": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0092",
+  "http_login_enabled": true,
+  "ip": "127.0.10.92",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0093": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0093",
+  "http_login_enabled": true,
+  "ip": "127.0.10.93",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0094": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0094",
+  "http_login_enabled": true,
+  "ip": "127.0.10.94",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0095": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0095",
+  "http_login_enabled": true,
+  "ip": "127.0.10.95",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0096": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0096",
+  "http_login_enabled": true,
+  "ip": "127.0.10.96",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0097": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0097",
+  "http_login_enabled": true,
+  "ip": "127.0.10.97",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0098": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0098",
+  "http_login_enabled": false,
+  "ip": "127.0.10.98",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0099": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0099",
+  "http_login_enabled": false,
+  "ip": "127.0.10.99",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0100": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0100",
+  "http_login_enabled": false,
+  "ip": "127.0.10.100",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0101": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0101",
+  "http_login_enabled": true,
+  "ip": "127.0.10.101",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0102": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0102",
+  "http_login_enabled": true,
+  "ip": "127.0.10.102",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0103": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0103",
+  "http_login_enabled": true,
+  "ip": "127.0.10.103",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0104": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0104",
+  "http_login_enabled": false,
+  "ip": "127.0.10.104",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0105": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0105",
+  "http_login_enabled": false,
+  "ip": "127.0.10.105",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0106": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0106",
+  "http_login_enabled": true,
+  "ip": "127.0.10.106",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0107": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0107",
+  "http_login_enabled": true,
+  "ip": "127.0.10.107",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0108": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0108",
+  "http_login_enabled": true,
+  "ip": "127.0.10.108",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0109": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0109",
+  "http_login_enabled": true,
+  "ip": "127.0.10.109",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0110": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0110",
+  "http_login_enabled": false,
+  "ip": "127.0.10.110",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0111": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0111",
+  "http_login_enabled": true,
+  "ip": "127.0.10.111",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0112": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0112",
+  "http_login_enabled": false,
+  "ip": "127.0.10.112",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0113": {
+  "delay_ms": 10,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0113",
+  "http_login_enabled": true,
+  "ip": "127.0.10.113",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0114": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0114",
+  "http_login_enabled": true,
+  "ip": "127.0.10.114",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0115": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0115",
+  "http_login_enabled": false,
+  "ip": "127.0.10.115",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0116": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0116",
+  "http_login_enabled": false,
+  "ip": "127.0.10.116",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0117": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0117",
+  "http_login_enabled": true,
+  "ip": "127.0.10.117",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0118": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0118",
+  "http_login_enabled": true,
+  "ip": "127.0.10.118",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0119": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0119",
+  "http_login_enabled": true,
+  "ip": "127.0.10.119",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0120": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0120",
+  "http_login_enabled": true,
+  "ip": "127.0.10.120",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   }
+  }
+ },
+ "host_0121": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0121",
+  "http_login_enabled": true,
+  "ip": "127.0.10.121",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0122": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0122",
+  "http_login_enabled": true,
+  "ip": "127.0.10.122",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0123": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0123",
+  "http_login_enabled": true,
+  "ip": "127.0.10.123",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0124": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0124",
+  "http_login_enabled": true,
+  "ip": "127.0.10.124",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": null
+   }
+  }
+ },
+ "host_0125": {
+  "delay_ms": 10,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0125",
+  "http_login_enabled": false,
+  "ip": "127.0.10.125",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0126": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0126",
+  "http_login_enabled": true,
+  "ip": "127.0.10.126",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   }
+  }
+ },
+ "host_0127": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0127",
+  "http_login_enabled": true,
+  "ip": "127.0.10.127",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0128": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0128",
+  "http_login_enabled": false,
+  "ip": "127.0.10.128",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0129": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0129",
+  "http_login_enabled": true,
+  "ip": "127.0.10.129",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0130": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0130",
+  "http_login_enabled": true,
+  "ip": "127.0.10.130",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0131": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0131",
+  "http_login_enabled": true,
+  "ip": "127.0.10.131",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0132": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0132",
+  "http_login_enabled": true,
+  "ip": "127.0.10.132",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0133": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0133",
+  "http_login_enabled": false,
+  "ip": "127.0.10.133",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0134": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0134",
+  "http_login_enabled": true,
+  "ip": "127.0.10.134",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0135": {
+  "delay_ms": 25,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0135",
+  "http_login_enabled": true,
+  "ip": "127.0.10.135",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0136": {
+  "delay_ms": 0,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0136",
+  "http_login_enabled": true,
+  "ip": "127.0.10.136",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0137": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0137",
+  "http_login_enabled": true,
+  "ip": "127.0.10.137",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0138": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0138",
+  "http_login_enabled": false,
+  "ip": "127.0.10.138",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   }
+  }
+ },
+ "host_0139": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0139",
+  "http_login_enabled": true,
+  "ip": "127.0.10.139",
+  "services": {
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 6
+   }
+  }
+ },
+ "host_0140": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0140",
+  "http_login_enabled": false,
+  "ip": "127.0.10.140",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0141": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ftp_sim",
+  "host_id": "host_0141",
+  "http_login_enabled": true,
+  "ip": "127.0.10.141",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0142": {
+  "delay_ms": 25,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0142",
+  "http_login_enabled": true,
+  "ip": "127.0.10.142",
+  "services": {}
+ },
+ "host_0143": {
+  "delay_ms": 10,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0143",
+  "http_login_enabled": true,
+  "ip": "127.0.10.143",
+  "services": {
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": null
+   }
+  }
+ },
+ "host_0144": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0144",
+  "http_login_enabled": true,
+  "ip": "127.0.10.144",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0145": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0145",
+  "http_login_enabled": true,
+  "ip": "127.0.10.145",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimFTPd-1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0146": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0146",
+  "http_login_enabled": false,
+  "ip": "127.0.10.146",
+  "services": {
+   "http_sim": {
+    "product": "SimNginx/0.9",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_1.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0147": {
+  "delay_ms": 25,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0147",
+  "http_login_enabled": true,
+  "ip": "127.0.10.147",
+  "services": {
+   "db_sim": {
+    "product": "SimMaria-10.3",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0148": {
+  "delay_ms": 25,
+  "expected_label": "single_account_repeat@ssh_sim",
+  "host_id": "host_0148",
+  "http_login_enabled": false,
+  "ip": "127.0.10.148",
+  "services": {
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": null
+   }
+  }
+ },
+ "host_0149": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@ssh_sim",
+  "host_id": "host_0149",
+  "http_login_enabled": true,
+  "ip": "127.0.10.149",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   },
+   "ftp_sim": {
+    "product": "SimProFTP-0.8",
+    "throttle": 4
+   },
+   "ssh_sim": {
+    "product": "SimSSH_2.1",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0150": {
+  "delay_ms": 10,
+  "expected_label": "slow_failed@http_sim",
+  "host_id": "host_0150",
+  "http_login_enabled": true,
+  "ip": "127.0.10.150",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": 6
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0151": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0151",
+  "http_login_enabled": true,
+  "ip": "127.0.10.151",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/1.2",
+    "throttle": null
+   },
+   "ssh_sim": {
+    "product": "SimSSH_legacy",
+    "throttle": 4
+   }
+  }
+ },
+ "host_0152": {
+  "delay_ms": 0,
+  "expected_label": "no_scenario_recommended",
+  "host_id": "host_0152",
+  "http_login_enabled": false,
+  "ip": "127.0.10.152",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-8.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0153": {
+  "delay_ms": 0,
+  "expected_label": "multi_account_spray@http_sim",
+  "host_id": "host_0153",
+  "http_login_enabled": true,
+  "ip": "127.0.10.153",
+  "services": {
+   "db_sim": {
+    "product": "SimDB-5.7",
+    "throttle": null
+   },
+   "http_sim": {
+    "product": "SimHTTPd/2.0",
+    "throttle": null
+   }
+  }
+ },
+ "host_0154": {
+  "delay_ms": 0,
+  "expected_label": "single_account_repeat@ftp_sim",
+  "host_id": "host_0154",
+  "http_login_enabled": true,
+  "ip": "127.0.10.154",
+  "services": {
+   "ftp_sim": {
+    "product": "SimFTPd-3.2",
+    "throttle": null
+   }
+  }
+ }
+}

@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberSentinel recon observation (one row per host)",
+  "x-schema_version": "1.0.0",
+  "type": "object",
+  "properties": {
+    "host_id": {
+      "type": "string",
+      "x-unit": "none",
+      "x-description": "Opaque host key (ids assigned after shuffling; carries no label)",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": false
+    },
+    "scan_tool": {
+      "type": "string",
+      "x-unit": "none",
+      "x-description": "Reconnaissance tool and version that produced the port data",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": false
+    },
+    "scan_duration_s": {
+      "type": "number",
+      "x-unit": "seconds",
+      "x-description": "Wall-clock duration of the scan as reported by the tool",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "n_scanned_ports": {
+      "type": "integer",
+      "x-unit": "ports",
+      "x-description": "Number of ports probed (constant in this dataset)",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": false
+    },
+    "n_open_ports": {
+      "type": "integer",
+      "x-unit": "ports",
+      "x-description": "Ports reported open",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "n_closed_ports": {
+      "type": "integer",
+      "x-unit": "ports",
+      "x-description": "Ports reported closed (explicit + collapsed 'extraports')",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "port_12080_open": {
+      "type": "boolean",
+      "x-unit": "none",
+      "x-description": "Port 12080 reported open",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "port_12121_open": {
+      "type": "boolean",
+      "x-unit": "none",
+      "x-description": "Port 12121 reported open",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "port_12222_open": {
+      "type": "boolean",
+      "x-unit": "none",
+      "x-description": "Port 12222 reported open",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "port_13306_open": {
+      "type": "boolean",
+      "x-unit": "none",
+      "x-description": "Port 13306 reported open",
+      "x-mandatory": true,
+      "x-missing_policy": "never missing",
+      "x-model_feature": true
+    },
+    "ssh_product": {
+      "type": "string",
+      "x-unit": "category",
+      "x-description": "Product string from the SSH-style banner, 'none' if no such service",
+      "x-mandatory": true,
+      "x-missing_policy": "'none' when absent",
+      "x-model_feature": true
+    },
+    "http_product": {
+      "type": "string",
+      "x-unit": "category",
+      "x-description": "Server header of the HTTP-style service, 'none' if absent",
+      "x-mandatory": true,
+      "x-missing_policy": "'none' when absent",
+      "x-model_feature": true
+    },
+    "ftp_product": {
+      "type": "string",
+      "x-unit": "category",
+      "x-description": "Product string from the FTP-style banner, 'none' if absent",
+      "x-mandatory": true,
+      "x-missing_policy": "'none' when absent",
+      "x-model_feature": true
+    },
+    "db_product": {
+      "type": "string",
+      "x-unit": "category",
+      "x-description": "Product string from the DB-style banner, 'none' if absent",
+      "x-mandatory": true,
+      "x-missing_policy": "'none' when absent",
+      "x-model_feature": true
+    },
+    "http_login_page_status": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "x-unit": "HTTP status",
+      "x-description": "Status of GET /login on the HTTP service",
+      "x-mandatory": false,
+      "x-missing_policy": "null when no HTTP service",
+      "x-model_feature": true
+    },
+    "burst_answered_ratio_ssh": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "ratio 0-1",
+      "x-description": "Share of 12 rapid connections answered by the SSH-style service (rate-limit probe)",
+      "x-mandatory": false,
+      "x-missing_policy": "null when service absent",
+      "x-model_feature": true,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "burst_answered_ratio_http": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "ratio 0-1",
+      "x-description": "Same for the HTTP-style service",
+      "x-mandatory": false,
+      "x-missing_policy": "null when service absent",
+      "x-model_feature": true,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "burst_answered_ratio_ftp": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "ratio 0-1",
+      "x-description": "Same for the FTP-style service",
+      "x-mandatory": false,
+      "x-missing_policy": "null when service absent",
+      "x-model_feature": true,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "mean_banner_latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "milliseconds",
+      "x-description": "Mean time to first response byte over classified open ports",
+      "x-mandatory": false,
+      "x-missing_policy": "null when no open port answered",
+      "x-model_feature": true
+    },
+    "mean_burst_latency_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "milliseconds",
+      "x-description": "Mean response latency during the burst probe",
+      "x-mandatory": false,
+      "x-missing_policy": "null when no burst answered",
+      "x-model_feature": true
+    }
+  },
+  "required": [
+    "host_id",
+    "scan_tool",
+    "scan_duration_s",
+    "n_scanned_ports",
+    "n_open_ports",
+    "n_closed_ports",
+    "port_12080_open",
+    "port_12121_open",
+    "port_12222_open",
+    "port_13306_open",
+    "ssh_product",
+    "http_product",
+    "ftp_product",
+    "db_product"
+  ],
+  "additionalProperties": false
+}

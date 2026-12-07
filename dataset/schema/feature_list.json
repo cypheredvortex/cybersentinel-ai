@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "features": [
+    "scan_duration_s",
+    "n_open_ports",
+    "n_closed_ports",
+    "port_12080_open",
+    "port_12121_open",
+    "port_12222_open",
+    "port_13306_open",
+    "ssh_product",
+    "http_product",
+    "ftp_product",
+    "db_product",
+    "http_login_page_status",
+    "burst_answered_ratio_ssh",
+    "burst_answered_ratio_http",
+    "burst_answered_ratio_ftp",
+    "mean_banner_latency_ms",
+    "mean_burst_latency_ms"
+  ],
+  "categorical": [
+    "ssh_product",
+    "http_product",
+    "ftp_product",
+    "db_product"
+  ],
+  "boolean": [
+    "port_12080_open",
+    "port_12121_open",
+    "port_12222_open",
+    "port_13306_open"
+  ],
+  "key": "host_id",
+  "target_columns": [
+    "target_scenario",
+    "target_variant",
+    "target_service",
+    "target_best_score"
+  ],
+  "primary_target": "target_scenario",
+  "classes": [
+    "multi_account_spray@http_sim",
+    "single_account_repeat@ssh_sim",
+    "single_account_repeat@ftp_sim",
+    "slow_failed@ssh_sim",
+    "slow_failed@http_sim",
+    "slow_failed@ftp_sim",
+    "no_scenario_recommended"
+  ],
+  "split_file_columns": [
+    "host_id",
+    "scan_duration_s",
+    "n_open_ports",
+    "n_closed_ports",
+    "port_12080_open",
+    "port_12121_open",
+    "port_12222_open",
+    "port_13306_open",
+    "ssh_product",
+    "http_product",
+    "ftp_product",
+    "db_product",
+    "http_login_page_status",
+    "burst_answered_ratio_ssh",
+    "burst_answered_ratio_http",
+    "burst_answered_ratio_ftp",
+    "mean_banner_latency_ms",
+    "mean_burst_latency_ms",
+    "target_scenario"
+  ],
+  "note": "target_* columns must never be used as model input"
+}

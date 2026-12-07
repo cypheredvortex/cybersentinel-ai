@@ -1,0 +1,192 @@
+{
+ "runs": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:49:26.256669Z",
+   "end_utc": "2026-12-06T06:49:28.724984Z",
+   "attempts": 24,
+   "client_ports": [
+    47751,
+    52881,
+    42019,
+    58771,
+    33111,
+    51055,
+    59603,
+    47401,
+    51337,
+    58519,
+    53709,
+    53571,
+    55937,
+    53467,
+    34821,
+    47371,
+    46669,
+    40439,
+    55589,
+    33563,
+    35879,
+    35703,
+    56113,
+    38343
+   ]
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:49:29.875238Z",
+   "end_utc": "2026-12-06T06:49:29.919938Z",
+   "attempts": 15,
+   "client_ports": [
+    56131,
+    53019,
+    41399,
+    41163,
+    46435,
+    41021,
+    33499,
+    41431,
+    46907,
+    55025,
+    55565,
+    51913,
+    34881,
+    39355,
+    43671
+   ]
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:49:31.073483Z",
+   "end_utc": "2026-12-06T06:49:31.141538Z",
+   "attempts": 15,
+   "client_ports": [
+    43437,
+    33839,
+    41903,
+    38015,
+    50105,
+    58817,
+    38009,
+    46265,
+    46267,
+    45587,
+    49229,
+    38053,
+    53559,
+    56925,
+    49579
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "start_utc": "2026-12-06T06:49:32.291748Z",
+   "end_utc": "2026-12-06T06:49:37.127858Z",
+   "attempts": 8,
+   "client_ports": [
+    51741,
+    38285,
+    45763,
+    58471,
+    39429,
+    60371,
+    57575,
+    44291
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "start_utc": "2026-12-06T06:49:38.278122Z",
+   "end_utc": "2026-12-06T06:49:43.254791Z",
+   "attempts": 8,
+   "client_ports": [
+    59085,
+    60225,
+    38997,
+    34585,
+    47131,
+    50445,
+    44217,
+    47439
+   ]
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "start_utc": "2026-12-06T06:49:44.405406Z",
+   "end_utc": "2026-12-06T06:49:48.837284Z",
+   "attempts": 8,
+   "client_ports": [
+    35721,
+    58843,
+    40701,
+    54257,
+    56559,
+    60153,
+    55639,
+    34505
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "variant": "multi_account_spray",
+   "service": "http_sim",
+   "attempts": 24,
+   "failures_observed": 4,
+   "throttled_connections": 20,
+   "wasted_attempts": 20,
+   "score": -6.0
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ssh_sim",
+   "attempts": 15,
+   "failures_observed": 4,
+   "throttled_connections": 11,
+   "wasted_attempts": 11,
+   "score": -1.5
+  },
+  {
+   "variant": "single_account_repeat",
+   "service": "ftp_sim",
+   "attempts": 15,
+   "failures_observed": 6,
+   "throttled_connections": 9,
+   "wasted_attempts": 9,
+   "score": 1.5
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ssh_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "http_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  },
+  {
+   "variant": "slow_failed",
+   "service": "ftp_sim",
+   "attempts": 8,
+   "failures_observed": 8,
+   "throttled_connections": 0,
+   "wasted_attempts": 0,
+   "score": 8.0
+  }
+ ]
+}
