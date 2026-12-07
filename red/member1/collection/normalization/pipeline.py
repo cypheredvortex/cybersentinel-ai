@@ -266,6 +266,10 @@ def _run_level_baseline(rs, rl):
     X = merged.drop(columns=["run_id", "label"])
     y = merged["label"]
     groups = merged["run_id"]
+    if y.nunique() < 2:
+        return {"executed": False, "reason": "run-level baseline requires at least two scenario classes"}
+    if y.value_counts().min() < 2:
+        return {"executed": False, "reason": "run-level baseline requires at least two runs in every scenario class"}
     numeric = X.select_dtypes(include=["number"]).columns.tolist()
     categorical = [c for c in X.columns if c not in numeric]
 

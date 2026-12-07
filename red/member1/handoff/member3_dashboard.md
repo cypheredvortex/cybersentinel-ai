@@ -1,5 +1,7 @@
 # Handoff -> Red Team Member 3 (dashboard / evaluation)
 
+Member 1's local operator interface (`operator_app.py`, `operator_ui.html`; usage in `docs/operator_guide.md`) is scoped to lab operations and experiment evidence. It does not replace this project-level dashboard/evaluation responsibility or introduce a competing analytics model.
+
 * **Scenario metadata:** `handoff/scenario_catalogue.json`, `docs/scenarios/*.md` (spec + measured observations), `data/ground_truth/<session>/runs.jsonl` (start/end UTC, parameters, approver, connection counts per run).
 * **Structured logs:** `data/processed/<session>/events.json` (all events, schema v1.0.0), `quarantine.jsonl` (malformed records, empty for the delivered sessions).
 * **Stable identifiers:** `event_id` = `evt_` + 16 hex of SHA-1 over event content + occurrence index; identical across replays of the same raw input (tested). `run_id` = `run_NNNN` (seed-shuffled order).

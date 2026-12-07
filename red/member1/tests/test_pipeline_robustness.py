@@ -48,6 +48,13 @@ def test_pipeline_is_deterministic_on_replay(tmp_path):
     assert _sha(outs[0] / "events.csv") == _sha(ROOT / "data/samples/processed" / SAMPLE / "events.csv")
 
 
+def test_single_scenario_baseline_is_reported_as_unavailable_not_pipeline_error():
+    summaries = pd.DataFrame([{"run_id": "run_0", "n_flows": 4}, {"run_id": "run_1", "n_flows": 5}])
+    labels = pd.DataFrame([{"run_id": "run_0", "label": "benign"}, {"run_id": "run_1", "label": "benign"}])
+    result = pipeline._run_level_baseline(summaries, labels)
+    assert result == {"executed": False, "reason": "run-level baseline requires at least two scenario classes"}
+
+
 def _clone_raw(tmp_path):
     raw, truth = tmp_path / "raw" / "s", tmp_path / "truth" / "s"
     shutil.copytree(ROOT / "data/samples/raw" / SAMPLE, raw)

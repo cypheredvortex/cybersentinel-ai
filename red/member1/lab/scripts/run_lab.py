@@ -15,10 +15,12 @@ MODULES = {"S0_BENIGN": "scenarios.benign_activity.scenario",
            "S2_FAILED_AUTH": "scenarios.failed_connections.scenario"}
 
 
-def build_plan(seed, reps):
+def build_plan(seed, reps, scenario=None):
     rng = random.Random(seed)
     plan = []
     for sid, mod in MODULES.items():
+        if scenario and sid != scenario:
+            continue
         m = importlib.import_module(mod)
         for variant in m.VARIANTS:
             for r in range(reps):
@@ -51,13 +53,15 @@ def main(argv=None):
     ap.add_argument("--session", default=None, help="session id (default: timestamp)")
     ap.add_argument("--seed", type=int, default=1337)
     ap.add_argument("--reps", type=int, default=5, help="repetitions per variant")
+    ap.add_argument("--scenario", choices=sorted(MODULES), default=None,
+                    help="optional single approved scenario category; default runs all categories")
     ap.add_argument("--raw-root", default=str(MEMBER1 / "data" / "raw"))
     ap.add_argument("--truth-root", default=str(MEMBER1 / "data" / "ground_truth"))
     ap.add_argument("--approved-by", default=None, help="name of the human approving this execution")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
     cfg = load_config()
-    plan = build_plan(a.seed, a.reps)
+    plan = build_plan(a.seed, a.reps, a.scenario)
     print(f"Plan: {len(plan)} runs ({a.reps} reps x variants), seed={a.seed}, target={cfg['target_address']} only")
     if a.dry_run:
         for p in plan[:8]:
@@ -92,7 +96,8 @@ def main(argv=None):
         raise
     tx0, started = eth_tx_bytes(), now_iso()
     runs = []
-    for p in plan:
+    for progress, p in enumerate(plan, 1):
+        print(f"RUN_PROGRESS {progress}/{len(plan)} {p['scenario_id']}/{p['variant']}", flush=True)
         mod = importlib.import_module(MODULES[p["scenario_id"]])
         ctx = ScenarioContext(cfg, p["seed"])
         t0 = now_iso()

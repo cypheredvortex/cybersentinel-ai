@@ -7,6 +7,7 @@ capture on `lo`. No virtual machines are used. Nothing in the lab can route to a
 ```mermaid
 flowchart LR
   subgraph HOST["Single host - loopback 127.0.0.0/8 (no external route)"]
+    UI["operator_app.py + operator_ui.html<br/>local GUI/API on 127.0.0.1"]
     ORCH["run_lab.py<br/>approval gate + isolation check"]
     CLI["Scenario clients<br/>S0 benign / S1 recon / S2 failed auth<br/>(scope guard + connection budget)"]
     subgraph TGT["Target 127.0.0.1"]
@@ -17,6 +18,8 @@ flowchart LR
     end
     SNF["sniffer.py<br/>AF_PACKET on lo"]
     ORCH --> CLI
+    UI -. "read status / artifacts" .-> EV
+    UI -. "isolation checks / replay pipeline" .-> PIPE
     CLI -- "TCP" --> TGT
     SNF -. "copies frames" .- CLI
   end
@@ -37,6 +40,9 @@ flowchart LR
 | Guard | `lab/scripts/labconfig.py` | `assert_authorized`: only 127.0.0.1, ports 11000-13999 |
 | Scenarios | `scenarios/*/scenario.py` | S0_BENIGN, S1_RECON, S2_FAILED_AUTH (12 variants) |
 | Pipeline | `collection/**` | parse, flows, normalize, validate, label, export |
+| Operator GUI | `operator_app.py`, `operator_ui.html` | loopback-only UI/API; reads project artifacts, invokes isolation checks and replay pipeline, exports reports/evidence |
+
+The operator GUI is a local presentation and operations surface. It binds to `127.0.0.1` and accepts no target address. On Linux, a named operator can ask it to invoke the existing approval-gated orchestrator for one catalogued scenario or the full plan; isolation checks still run before network activity. On hosts without Linux AF_PACKET, use the committed trace replay described in `docs/operator_guide.md`.
 
 ## Addressing and service inventory
 Single address **127.0.0.1** (clients bind 127.0.0.1 with ephemeral ports 32768-60999; the lab range 11000-13999 is disjoint).
