@@ -20,12 +20,12 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 1. `python -m lab.scripts.isolation` passes. 2. Explicit human approval given via `--approved-by`. 3. No other process uses ports 11000-13999.
 
 ## Execution procedure
-`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions) with 0.3 s between runs. Variants:
+`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions). Direct CLI runs preserve modeled delays by default; the Experiment Monitor scales them to 10% for its full 60-run batch and records the scale in session metadata. Variants:
 
-- `narrow_sweep`: sequential sweep of ports 12000-12299, no pacing
-- `wide_random`: 320 random ports from 11000-13999, no pacing
+- `narrow_sweep`: bounded 32-worker sweep of ports 12000-12299, no pacing
+- `wide_random`: 320 random ports from 11000-13999, bounded 32-worker concurrency and no pacing
 - `slow_sweep`: sequential sweep of ports 12100-12169 with 40-120 ms pacing
-- `service_probe`: targeted connect + banner read on the four service ports only
+- `service_probe`: connect to HTTP and read banners from the three banner services
 
 ## Expected observations
 High `n_flows` and `n_distinct_dst_ports`, `rejected_ratio` near 1 for sweeps; banner reads for `service_probe`; zero auth events.

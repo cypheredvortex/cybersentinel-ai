@@ -20,12 +20,12 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 1. `python -m lab.scripts.isolation` passes. 2. Explicit human approval given via `--approved-by`. 3. No other process uses ports 11000-13999.
 
 ## Execution procedure
-`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions) with 0.3 s between runs. Variants:
+`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions). Direct CLI runs preserve modeled delays by default; the Experiment Monitor scales them to 10% for its full 60-run batch and records the scale in session metadata. Variants:
 
 - `web_browsing`: page views of /, /items and /items/<n> with 50-300 ms think time
 - `valid_login_session`: successful logins on http_sim and ssh_sim followed by page views
 - `mixed_routine`: mix of page views, valid logins, one typo'd login and one 404
-- `health_check`: periodic connect+banner checks of each service, 100-200 ms apart
+- `health_check`: periodic HTTP connect and service banner checks, 100-200 ms apart
 
 ## Expected observations
 Mostly `established_closed` flows to the 4 service ports; `auth_result=success` events; `http_status=200`; at most one auth failure per run; zero `rejected` flows.

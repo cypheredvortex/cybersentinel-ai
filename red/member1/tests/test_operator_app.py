@@ -35,15 +35,63 @@ def test_live_plan_filter_is_restricted_to_one_approved_scenario():
     assert {row["scenario_id"] for row in plan} == {"S2_FAILED_AUTH"}
 
 
-def test_live_job_refuses_platform_without_linux_capture(monkeypatch):
-    monkeypatch.setattr(operator_app.sys, "platform", "win32")
-    task_id = "platform_guard_test"
-    operator_app.TASKS[task_id] = {"status": "queued"}
-    operator_app.run_live(task_id, "S0_BENIGN", "Test Operator")
-    assert operator_app.TASKS[task_id]["status"] == "error"
-    assert "requires Linux AF_PACKET" in operator_app.TASKS[task_id]["error"]
-    assert not (operator_app.RAW / operator_app.TASKS[task_id]["experiment"]).exists()
-    del operator_app.TASKS[task_id]
+def test_full_live_run_uses_accelerated_timing(monkeypatch):
+    task_id = "accelerated-timing"
+    commands = []
+
+    class FakeProcess:
+        stdout = ()
+
+        def wait(self):
+            return 0
+
+        def kill(self):
+            pass
+
+    monkeypatch.setitem(operator_app.TASKS, task_id, {})
+    monkeypatch.setattr(operator_app, "lab_info", lambda: {"execution_mode": "log-only", "checks": []})
+    from lab.scripts import isolation
+    monkeypatch.setattr(isolation, "check", lambda **kwargs: {"all_passed": True, "checks": []})
+    monkeypatch.setattr(
+        operator_app.subprocess,
+        "Popen",
+        lambda command, **kwargs: (commands.append(command) or FakeProcess()),
+    )
+    from collection.normalization import pipeline
+    monkeypatch.setattr(pipeline, "run", lambda name: {"session_id": name})
+
+    operator_app.run_live(task_id, None, "pytest")
+
+    command = commands[0]
+    assert command[command.index("--reps") + 1] == "5"
+    assert command[command.index("--sleep-scale") + 1] == "0.1"
+    assert operator_app.TASKS[task_id]["status"] == "complete"
+
+
+def test_readiness_treats_free_simulator_ports_as_available():
+    checks = [
+        {"check": "target_in_loopback_network", "passed": True},
+        {"check": "packet_capture_available", "passed": False, "required": False},
+        {"check": "service_ports_in_authorized_range", "passed": True},
+        {"check": "service_http_sim_reachable_on_loopback", "passed": False, "required": False},
+    ]
+    failed, occupied = operator_app.readiness_blockers(checks)
+    assert failed == []
+    assert occupied == []
+
+    checks[-1]["passed"] = True
+    failed, occupied = operator_app.readiness_blockers(checks)
+    assert failed == []
+    assert occupied == [checks[-1]]
+
+
+def test_lab_readiness_uses_blocking_checks_consistently():
+    data = operator_app.lab_info()
+    failed, occupied = operator_app.readiness_blockers(data["checks"])
+    assert data["all_passed"] == (not failed and not occupied)
+    service_checks = [c for c in data["checks"] if c["check"].endswith("_reachable_on_loopback")]
+    assert service_checks
+    assert all(c["required"] is False for c in service_checks)
 
 
 def test_event_explorer_joins_ground_truth_and_filters_scenario():
@@ -110,7 +158,14 @@ def test_report_and_export_use_existing_session_artifacts(tmp_path, monkeypatch)
 
 def test_ui_exposes_all_operator_modules_and_event_controls():
     ui = (ROOT / "operator_ui.html").read_text(encoding="utf-8")
-    for page in ("overview", "lab", "scenarios", "monitor", "events", "pipeline", "labels", "datasets", "reports", "demo"):
+    for page in ("welcome", "lab", "plan", "monitor", "events", "pipeline", "labels", "datasets", "reports", "history"):
         assert f'data-page="{page}"' in ui
     for control in ("timeFrom", "timeTo", "sourceFilter", "eventSort", "eventDetail"):
         assert f'id="{control}"' in ui
+    for step in ("continueToProcessing", "continueToGroundTruth", "continueToDatasetQuality", "continueToExport", "finishToHistory"):
+        assert f"function {step}" in ui
+    assert "artifactSource(s)" in ui
+    validate_lab = next(line for line in ui.splitlines() if line.startswith("async function validateLab()"))
+    assert "pageChange('plan')" not in validate_lab
+    assert "choose Continue to live run plan" in validate_lab
+    assert "Status refresh will retry automatically." in ui

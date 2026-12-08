@@ -17,37 +17,41 @@ Open `http://127.0.0.1:8765`. The server binds to loopback only. Use `python ope
 
 | Section | What the operator can do |
 |---|---|
-| Overview | Review artifact-backed experiment, event, dataset, quality, and export counts; jump to readiness checks, scenarios, or reports. |
-| Laboratory | Read the configured loopback scope and inspect individual environment, directory, service, and capture checks. |
-| Scenarios | Inspect S0_BENIGN, S1_RECON, and S2_FAILED_AUTH; open matching evidence; replay the committed sample; on a supported Linux host, request a guarded scenario run or full plan. |
-| Experiment monitor | Follow the current or most recent UI operation, its method, progress, result, errors, and generated events. |
-| Telemetry explorer | Select a session, filter/search/sort/page normalized events, then inspect its raw source and ground-truth join. |
-| Processing pipeline | Review the schema and transformations that create normalized observations, summaries, and quality outputs. |
-| Ground truth | Review event and run labels separately from model features. |
-| Datasets & quality | Inspect per-session dataset size, class balance, and the actual quality report. |
-| Reports & exports | Create an HTML experiment report and download allowlisted evidence copies. |
-| Demonstration mode | Follow a guided walkthrough that links to the same data-backed screens. |
+| Control Center | Choose the live demonstration, sample replay, or experiment history. Launching the app does not start a run. |
+| Lab readiness | Inspect scope, capture support, required checks, and whether simulator ports are free. |
+| Live run plan | Review the three scenario groups, variants, repetitions, order, and total workload before approval. |
+| Experiment monitor | Follow the live or replay task and final result. When nothing is running, inspect the latest saved artifact or start a replay/check readiness. |
+| Telemetry explorer | Filter and inspect normalized events, source evidence, and ground-truth joins. |
+| Audit details: Processing | Read how the evidence was transformed; this tab does not start processing. |
+| Audit details: Ground truth | Inspect read-only run and event labels, kept separate from model features. |
+| Audit details: Dataset quality | Review class balance and validation findings for a stored experiment. |
+| Reports & exports | Create a report or copy selected evidence to the export folder. |
+| Experiment history | Review existing sample, replay, and controlled-run artifacts. |
 
 The navigation stays labeled at small screen sizes in a slide-out menu. Keyboard users can skip to the page content, tab through controls, see focus outlines, and press Escape to close the navigation or approval dialog. Tables can scroll horizontally on narrow screens. Status colors are paired with text labels.
 
-## Recommended demonstration
+## Recommended live demonstration
 
-1. Start at **Overview**. Explain that the displayed figures are read from the indexed project artifacts.
-2. Open **Laboratory** and run environment validation. Review the loopback address and each readiness result.
-3. Open **Scenarios** and inspect all three approved classes. The evidence selector is useful for comparing the larger `session_main` dataset with the committed sample.
-4. On Windows, choose **Replay verified sample through pipeline**. This creates a new `gui_replay_*` session from the committed sample and invokes the existing pipeline; it sends no network traffic. On Linux with capture support, use the named-operator confirmation to request a catalogued controlled run or the full approved plan.
-5. Follow the operation in **Experiment monitor**. Read the method badge to distinguish trace replay from controlled loopback execution.
-6. Open **Telemetry explorer**, filter by scenario or event type, then select an event to compare its normalized fields, matched raw record, and separate ground truth.
-7. Visit **Processing pipeline**, **Ground truth**, and **Datasets & quality** to explain how observations are transformed, labeled, and checked.
-8. Use **Reports & exports** to create the HTML report and download selected evidence.
+1. Start the app. Confirm the Control Center says that startup itself does not run a scenario.
+2. Choose Run all three scenarios. Review loopback scope, capture mode, port availability, and writable output folders. Packet capture is optional; without AF_PACKET, the app uses fresh simulator application logs only. When the checks pass, click **Continue to live run plan**; the readiness check does not navigate away automatically.
+3. Review the ordered stages: benign baseline, reconnaissance, and failed authentication. Check variants and the total planned workload (normally 60 runs).
+4. Enter the operator name and explicitly approve. The app opens the monitor as soon as the task is queued.
+5. Narrate the active scenario and completed stages. A temporary status-fetch error is retried and does not itself stop the run. When finished, review event/run totals, per-class counts, and quality status.
+6. Inspect Telemetry and select the experiment and scenario. Use its next-step button to continue.
+7. Follow Processing → Ground truth → Dataset quality. These pages show the selected artifact's real stored method, labels, counts, and validation results; they do not fabricate or regenerate them.
+8. Generate the report or export evidence for that same selected experiment, then return to Experiment history.
 
-## Guided walkthrough, task results, and terminology help
+If a required scope, port, or storage check fails, the live plan and approval remain unavailable until it is resolved. A host without Linux AF_PACKET can still execute the controlled scenarios in log-only mode: this creates fresh traffic and target application logs, but no packet-flow records, and the quality report flags the missing capture. Use Linux/WSL with capture permission when packet-level telemetry is required. Replay sample is a separate option; it reprocesses committed evidence and does not execute scenarios or create new network traffic.
 
-The sidebar follows the operator’s evidence chronology: Overview → Laboratory → Scenarios → Experiment monitor → Telemetry explorer → Processing pipeline → Ground truth → Datasets & quality → Reports & exports. After successful lab validation, the regular interface opens Scenarios; replay opens Experiment monitor. The later review pages provide **Continue to …** actions in that same order. Demonstration mode is the guided entry point to the sequence. Its eight steps are: verify the lab scope; inspect one approved scenario; replay the committed sample and review the monitor result; inspect telemetry; review processing; verify separate ground truth; review dataset quality; export evidence. In the walkthrough, successful validation advances to scenario selection. The replay opens the monitor, where its persistent result has a **Continue walkthrough** action. While inspecting another page, use **Done here · continue** to return to the next numbered step. Use **Restart walkthrough** to begin again or **Exit walkthrough** to leave the guided path. Progress is saved in the browser tab.
+## Control Center, operation flow, and terminology help
 
-The **Experiment monitor** retains the latest operation card after completion and after navigation to another section. The browser tab saves the last task ID and requests its status again after a page reload while the operator server is running. Task status itself is held in server memory; restarting the server clears that transient status. Processed evidence remains in the session artifact directories and can still be inspected from the experiment list.
+The launch page offers three distinct choices: run the live three-scenario demonstration, replay sample evidence, or inspect experiment history. Starting the server performs no scenario execution. The live path checks readiness, presents the ordered plan, requires a named operator and explicit approval, then opens Experiment Monitor. The GUI uses the orchestrator in ordered-scenario mode so all variants for Benign baseline run before Reconnaissance, followed by Failed authentication. The orchestrator CLI keeps its default shuffled order unless the ordered-scenarios option is supplied. When packet capture is unavailable, the GUI selects log-only mode rather than treating the optional capture check as a failure.
 
-Click an underlined term or its circular information icon to open a concise definition. Table headings, quality-report keys, and run-summary feature names are clickable too. **Glossary** opens a searchable list of scenario labels, quality checks, capture concepts, schema fields, and run-level metrics. The dialog stays within the current screen and scrolls internally on smaller displays. These explanations clarify displayed values without changing the underlying dataset. For field types, units, and missing-value rules, see the [data dictionary](data_dictionary.md).
+The monitor retains scenario-stage progress as each group runs. After processing completes it shows the experiment ID, event and run totals, counts by class, and quality status. Inspect telemetry is the primary next action. When no operation is active, the monitor shows the latest saved artifact with its method, counts, and quality state, and offers routes to inspect it, replay the sample, or check lab readiness. Processing, Ground truth, and Dataset quality are read-only review pages in the guided chain: Telemetry → Processing → Ground truth → Dataset quality → Reports & exports → Experiment history. The current experiment selection follows the operator between those pages and report/export controls.
+
+If live readiness fails, the Laboratory page identifies failed checks and offers sample replay. Replay uses the committed evidence without generating traffic; it is not described as a live execution. The Control Center explains that all values come from saved experiment files: replay processes a copy of the committed synthetic simulator fixture, while a controlled run creates fresh synthetic local-simulator activity. Neither is production network data. Progress, last task ID, and selected experiment are saved in the browser tab. Task status is held in server memory, so restarting the operator server clears transient status while processed artifacts remain on disk.
+
+Click an underlined term or circular information icon for a concise explanation. The searchable Glossary covers scenario labels, quality checks, capture concepts, schema fields, and run-level metrics. Its dialog stays centered and within the current screen, with the term list scrolling inside it. For field types, units, and missing-value rules, see the data dictionary.
 
 ## How evidence is organized
 
@@ -71,7 +75,7 @@ A replay creates a fresh `gui_replay_*` session under raw, ground-truth, and pro
 ## Execution methods and quality expectations
 
 - **Trace replay** copies the supplied sample to a new session and processes the copy. It is reproducible, creates no new traffic, and must be described as replay rather than a live run.
-- **Controlled execution** invokes the existing orchestrator against the configured simulator on `127.0.0.1`. It requires an operator name, platform capture support, available services/ports, and successful isolation checks. The UI does not accept a target address.
+- **Controlled execution** invokes the existing orchestrator against the configured simulator on `127.0.0.1`. It requires an operator name, available service ports, writable output folders, and successful isolation checks. It uses packet capture when permitted; otherwise it runs log-only and records that limitation. The UI does not accept a target address.
 - **Scenario-scoped execution** runs the selected scenario's approved variants once. It is helpful for an individual demonstration but normally cannot pass the complete dataset gate.
 - **Full-plan execution** runs 12 approved variants five times (60 independent runs). A complete Linux capture and successful processing are needed to pass the dataset gate.
 
@@ -81,7 +85,7 @@ The committed sample has 12 independent runs and is meant for replay and compati
 
 The lab target is `127.0.0.1`; configured ports and connection limits are in `lab/configuration/lab.json`. The UI binds to `127.0.0.1`, rejects cross-origin POST requests, validates session IDs and export names, and constrains downloads to `data/exports/`. It delegates supported live work to the established isolation checks and orchestrator.
 
-Native Windows does not provide the project's Linux `AF_PACKET` capture, so use replay there. Linux live actions are shown only when the platform/capture checks report support. Existing Windows PowerShell and WSL workflows remain in the repository README. Do not widen the authorized target or port scope for a demonstration.
+Native Windows does not provide the project's Linux `AF_PACKET` capture. The operator UI can still run the controlled loopback scenarios in log-only mode; use Linux/WSL with capture permission when packet-level telemetry is required. A log-only run is real simulator activity, not sample replay, but it cannot satisfy the packet-capture quality gate. Existing Windows PowerShell and WSL workflows remain in the repository README. Do not widen the authorized target or port scope for a demonstration.
 
 ## Troubleshooting
 
@@ -90,7 +94,7 @@ Native Windows does not provide the project's Linux `AF_PACKET` capture, so use 
 | Page reports a connection error | Confirm `operator_app.py` is still running and visit the same local port shown in the terminal. |
 | Port 8765 is already in use | Restart with `python operator_app.py --port 8766`. |
 | A local simulator service is not listening | This is expected when the lab is stopped. Replay does not need the simulator. |
-| Live controls are absent | Check the platform and AF_PACKET status on the Laboratory page; use replay when unavailable. |
+| Live controls are absent | Check the specific required failure and whether a simulator port is occupied. AF_PACKET is optional for log-only live mode. |
 | A quality gate reports issues | Read the selected session's quality report. Small sample or single-scenario runs are not expected to meet the full 60-run threshold. |
 | An experiment does not appear in the session list | Check its task result in Experiment monitor and confirm that the processing pipeline completed. |
 
@@ -102,4 +106,4 @@ Run tests from `red/member1`:
 python -m pytest -q
 ```
 
-The operator integration tests cover artifact-backed counts, ground-truth joins, filters and pagination, raw event mapping, loopback readiness, session/export allowlists, and live-platform gating. The broader suite covers schemas, pipeline behavior, isolation and reproducibility. Live packet capture requires Linux `AF_PACKET`; it is skipped where that capability is unavailable.
+The operator integration tests cover artifact-backed counts, ground-truth joins, filters and pagination, raw event mapping, loopback readiness, session/export allowlists, and optional-capture readiness. The broader suite covers schemas, pipeline behavior, isolation and reproducibility. Live packet capture requires Linux `AF_PACKET`; it is skipped where that capability is unavailable.

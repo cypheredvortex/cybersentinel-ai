@@ -20,7 +20,7 @@ Target 127.0.0.1 only; ports 11000-13999; <=600 connections per run; synthetic i
 1. `python -m lab.scripts.isolation` passes. 2. Explicit human approval given via `--approved-by`. 3. No other process uses ports 11000-13999.
 
 ## Execution procedure
-`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions) with 0.3 s between runs. Variants:
+`python -m lab.scripts.run_lab --session <id> --approved-by "NAME"` runs every variant (shuffled with seed, default 5 repetitions). Direct CLI runs preserve modeled delays by default; the Experiment Monitor scales them to 10% for its full 60-run batch and records the scale in session metadata. Variants:
 
 - `single_account_repeat`: one synthetic account, 15 wrong passwords on ssh_sim, fast
 - `multi_account_spray`: 8 unknown synthetic accounts x 3 wrong passwords on http_sim /login, 100 ms pacing

@@ -6,7 +6,7 @@ VARIANTS = {
     "web_browsing":         "page views of /, /items and /items/<n> with 50-300 ms think time",
     "valid_login_session":  "successful logins on http_sim and ssh_sim followed by page views",
     "mixed_routine":        "mix of page views, valid logins, one typo'd login and one 404",
-    "health_check":         "periodic connect+banner checks of each service, 100-200 ms apart",
+    "health_check":         "periodic HTTP connect and service banner checks, 100-200 ms apart",
 }
 
 
@@ -36,8 +36,11 @@ def run(variant, ctx):
         ctx.http("GET", "/missing-page")
     elif variant == "health_check":
         for _ in range(3):
-            for p in sorted(ctx.svc_port.values()):
-                ctx.banner_grab(p)
+            for name, p in sorted(ctx.svc_port.items(), key=lambda item: item[1]):
+                if name == "http_sim":
+                    ctx.probe(p)
+                else:
+                    ctx.banner_grab(p)
                 ctx.sleep(0.1, 0.1)
     else:
         raise ValueError(variant)

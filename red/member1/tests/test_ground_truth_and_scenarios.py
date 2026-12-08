@@ -56,6 +56,40 @@ def test_benign_contains_realistic_noise(ds):
     assert (be.auth_result == "failure").sum() > 0, "benign baseline should include occasional typo'd logins"
 
 
+def test_http_health_checks_connect_without_waiting_for_a_banner():
+    from scenarios.benign_activity import scenario as benign
+    from scenarios.reconnaissance import scenario as recon
+
+    class FakeContext:
+        cfg = {"synthetic_identities": {"valid_accounts": {"user1": "pw1", "user2": "pw2"}}}
+        svc_port = {"http_sim": 12080, "ssh_sim": 12222, "ftp_sim": 12121, "db_sim": 13306}
+
+        def __init__(self):
+            self.probes = []
+            self.banners = []
+
+        def probe(self, port):
+            self.probes.append(port)
+
+        def banner_grab(self, port):
+            self.banners.append(port)
+
+        def sleep(self, *args):
+            pass
+
+    ctx = FakeContext()
+    benign.run("health_check", ctx)
+    assert ctx.probes == [12080] * 3
+    assert ctx.banners == [12121, 12222, 13306] * 3
+
+    ctx.probes.clear()
+    ctx.banners.clear()
+    result = recon.run("service_probe", ctx)
+    assert result == {"ports_probed": 4}
+    assert ctx.probes == [12080]
+    assert ctx.banners == [12121, 12222, 13306]
+
+
 def test_labels_match_client_logged_ports(ds):
     runs = {r["run_id"]: r for r in map(json.loads, (ds["truth"] / "runs.jsonl").read_text().splitlines())}
     ev, lab = load(ds), pd.read_csv(ds["truth"] / "event_labels.csv")

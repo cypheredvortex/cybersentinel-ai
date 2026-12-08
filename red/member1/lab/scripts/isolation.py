@@ -37,12 +37,12 @@ def _listening_binds():
     return out
 
 
-def check(cfg=None, target_running=False):
+def check(cfg=None, target_running=False, capture_required=True):
     cfg = cfg or load_config()
     res = []
 
-    def add(name, ok, detail):
-        res.append({"check": name, "passed": bool(ok), "detail": detail})
+    def add(name, ok, detail, required=True):
+        res.append({"check": name, "passed": bool(ok), "required": required, "detail": detail})
 
     net = ipaddress.ip_network(cfg["authorized_network"])
     add("target_in_loopback_network", ipaddress.ip_address(cfg["target_address"]) in net and net.is_loopback,
@@ -79,7 +79,9 @@ def check(cfg=None, target_running=False):
         s.close()
         add("packet_capture_available", True, "AF_PACKET socket opened")
     except (OSError, AttributeError) as exc:
-        add("packet_capture_available", False, f"{exc} -> use replay of data/samples instead")
+        add("packet_capture_available", False,
+            f"{exc} -> this run can use simulator application logs only" if not capture_required
+            else f"{exc} -> packet capture is required for this mode", required=capture_required)
     if target_running:
         binds = _listening_binds()
         if not binds and sys.platform.startswith("win"):
@@ -106,8 +108,9 @@ def check(cfg=None, target_running=False):
                 reach[f"{ip}:{p}"] = c.connect_ex((ip, p)) == 0
                 c.close()
         add("target_unreachable_via_non_loopback_interfaces", not any(reach.values()), f"reachable={reach or 'no non-loopback IPv4 interface'}")
+    required_passed = all(r["passed"] for r in res if r.get("required", True))
     return {"generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "all_passed": all(r["passed"] for r in res), "checks": res}
+            "all_passed": required_passed, "checks": res}
 
 
 def main():

@@ -123,18 +123,23 @@ def run(session, raw_root=None, truth_root=None, out_root=None):
     truth_root = pathlib.Path(truth_root or MEMBER1 / "data" / "ground_truth")
     out_root = pathlib.Path(out_root or MEMBER1 / "data" / "processed")
     raw, truth, out = raw_root / session, truth_root / session, out_root / session
-    required = (raw / "capture.pcap", raw / "target_app.log.jsonl", truth / "runs.jsonl")
+    required = (raw / "target_app.log.jsonl", truth / "runs.jsonl")
     missing = [str(path) for path in required if not path.exists()]
     if missing:
         raise FileNotFoundError(
             f"Missing raw/truth files for session '{session}': {', '.join(missing)}. "
-            "On a host without AF_PACKET, replay the committed sample with "
+            "For sample data, replay the committed sample with "
             "'python -m collection.normalization.pipeline session_sample "
             "--raw-root data/samples/raw --truth-root data/samples/ground_truth "
             "--out-root data/samples/processed'."
         )
     cfg, quarantine = load_config(), []
-    flow_ev, flow_stats = _flow_events(raw, cfg, quarantine)
+    if (raw / "capture.pcap").is_file():
+        flow_ev, flow_stats = _flow_events(raw, cfg, quarantine)
+    else:
+        flow_ev = []
+        flow_stats = {"packets": 0, "packet_problems": 0, "skipped_non_tcp": 0,
+                      "orphan_packets": 0, "capture_available": False}
     events = assign_ids_and_flag_duplicates(flow_ev + _app_events(raw, cfg, quarantine))
     events = validate(events, quarantine)
     df = write_events(events, out)
@@ -151,8 +156,13 @@ def run(session, raw_root=None, truth_root=None, out_root=None):
     meta = json.loads((raw / "session_meta.json").read_text()) if (raw / "session_meta.json").exists() else {}
     exp = sum(r["connection_attempts"] for r in runs)
     obs = int((df["event_type"] == "tcp_flow").sum())
-    completeness = {"expected_flows_from_client_attempts": exp, "observed_flows": obs, "missing_flows": exp - obs,
-                    "kernel_packet_drops": meta.get("kernel_packet_drops"), "complete": exp == obs and not meta.get("kernel_packet_drops")}
+    pcap_present = (raw / "capture.pcap").is_file()
+    completeness = {"expected_flows_from_client_attempts": exp, "observed_flows": obs,
+                    "missing_flows": exp - obs if pcap_present else None,
+                    "kernel_packet_drops": meta.get("kernel_packet_drops"),
+                    "complete": exp == obs and not meta.get("kernel_packet_drops") if pcap_present else False,
+                    "capture_mode": meta.get("capture_mode", "pcap" if pcap_present else "unavailable"),
+                    "limitation": None if pcap_present else "Packet capture was unavailable; only simulator application events were normalized."}
     card = build_card(session, df, lab_df, rl, quarantine, flow_stats, unlabeled, meta, rs, completeness)
     quality = build_quality_report(df, lab_df, rl, rs, quarantine, unlabeled, completeness)
     card["quality_report"] = quality
@@ -167,7 +177,7 @@ def build_card(session, df, lab_df, rl, quarantine, flow_stats, unlabeled, meta,
     return {"dataset_version": f"{SCHEMA_VERSION}+{session}", "schema_version": SCHEMA_VERSION,
             "generation_date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
             "scenario_source": "Scenarios S0_BENIGN, S1_RECON, S2_FAILED_AUTH executed in the loopback lab (see lab/ and scenarios/)",
-            "collection_method": meta.get("capture_method", "n/a") + "; plus target application JSONL log",
+            "collection_method": meta.get("capture_method", "n/a") + ("; plus target application JSONL log" if flow_stats.get("capture_available", True) else ""),
             "events_total": int(len(df)), "events_non_duplicate": int((~df["is_duplicate"]).sum()),
             "duplicates_flagged": int(df["is_duplicate"].sum()), "quarantined_records": len(quarantine),
             "pcap_stats": flow_stats, "capture_completeness": completeness, "unlabeled_events": unlabeled,
@@ -197,7 +207,7 @@ def build_quality_report(df, lab_df, rl, rs, quarantine, unlabeled, completeness
     event_counts = lab_df["label"].value_counts().to_dict()
     issues = []
     if not completeness.get("complete"):
-        issues.append("capture incompleteness")
+        issues.append("packet capture unavailable" if completeness.get("capture_mode") == "log-only" else "capture incompleteness")
     if unlabeled:
         issues.append(f"{unlabeled} unlabeled events")
     if duplicate_count:

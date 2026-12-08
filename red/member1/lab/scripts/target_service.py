@@ -114,7 +114,8 @@ class TargetLab:
     def start(self):
         for name, spec in self.cfg["services"].items():
             srv = _Server((self.cfg["target_address"], spec["port"]), _make_handler(name, self.cfg, self.log))
-            t = threading.Thread(target=srv.serve_forever, daemon=True, name=f"svc-{name}")
+            t = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.05},
+                                 daemon=True, name=f"svc-{name}")
             t.start()
             self.servers.append(srv)
             self.threads.append(t)

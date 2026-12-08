@@ -1,31 +1,36 @@
 """Shared, scope-enforcing client context for all scenarios."""
-import random, socket, time
+import random, socket, threading, time
 
 from lab.scripts.labconfig import assert_authorized, ScopeViolation
 
 
 class ScenarioContext:
-    def __init__(self, cfg, seed):
+    def __init__(self, cfg, seed, sleep_scale=1.0):
+        if not 0 <= sleep_scale <= 1:
+            raise ValueError("sleep_scale must be between 0 and 1")
         self.cfg, self.rng = cfg, random.Random(seed)
+        self.sleep_scale = sleep_scale
+        self._connection_lock = threading.Lock()
         self.host = cfg["target_address"]
         self.client_ports, self.attempts, self.max = [], 0, cfg["max_connections_per_run"]
         self.svc_port = {k: v["port"] for k, v in cfg["services"].items()}
 
     def sleep(self, base, jitter=0.0):
-        d = base + (self.rng.uniform(0, jitter) if jitter else 0)
+        d = (base + (self.rng.uniform(0, jitter) if jitter else 0)) * self.sleep_scale
         if d > 0:
             time.sleep(d)
 
     def connect(self, port, timeout=1.0):
         """Return (socket|None, outcome). Every connection passes the scope guard and budget."""
         assert_authorized(self.cfg, self.host, port)
-        if self.attempts >= self.max:
-            raise ScopeViolation(f"connection budget {self.max} exhausted")
-        self.attempts += 1
-        s = socket.socket()
-        s.settimeout(timeout)
-        s.bind((self.host, 0))
-        self.client_ports.append(s.getsockname()[1])
+        with self._connection_lock:
+            if self.attempts >= self.max:
+                raise ScopeViolation(f"connection budget {self.max} exhausted")
+            self.attempts += 1
+            s = socket.socket()
+            s.settimeout(timeout)
+            s.bind((self.host, 0))
+            self.client_ports.append(s.getsockname()[1])
         try:
             s.connect((self.host, port))
             return s, "open"
@@ -81,9 +86,9 @@ class ScenarioContext:
         s.close()
         return b[:20].decode(errors="replace")
 
-    def probe(self, port):
+    def probe(self, port, timeout=0.005):
         """TCP connect probe: connect, then close immediately (no payload)."""
-        s, o = self.connect(port)
+        s, o = self.connect(port, timeout=timeout)
         if s:
             s.close()
         return o

@@ -40,6 +40,94 @@ def test_connection_budget_enforced(tmp_path):
         ctx.probe(12000)
 
 
+def test_connection_budget_is_thread_safe():
+    from concurrent.futures import ThreadPoolExecutor
+
+    cfg = dict(load_config(), max_connections_per_run=3)
+    ctx = ScenarioContext(cfg, 1)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [pool.submit(ctx.probe, 12000) for _ in range(8)]
+        outcomes = []
+        for future in futures:
+            try:
+                outcomes.append(future.result())
+            except ScopeViolation:
+                pass
+
+    assert ctx.attempts == 3
+    assert len(outcomes) == 3
+
+
+def test_port_probe_uses_a_bounded_timeout(monkeypatch):
+    ctx = ScenarioContext(load_config(), 1)
+    observed = {}
+
+    def connect(port, timeout):
+        observed.update(port=port, timeout=timeout)
+        return None, "refused"
+
+    monkeypatch.setattr(ctx, "connect", connect)
+    assert ctx.probe(12000) == "refused"
+    assert observed == {"port": 12000, "timeout": 0.005}
+
+
+def test_scenario_sleep_respects_scale(monkeypatch):
+    observed = []
+    monkeypatch.setattr("scenarios.common.time.sleep", observed.append)
+    ctx = ScenarioContext(load_config(), 1, sleep_scale=0.1)
+
+    ctx.sleep(0.2)
+
+    assert observed == [pytest.approx(0.02)]
+
+
+def test_orchestrator_stops_target_when_scenario_raises(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from lab.scripts import run_lab
+
+    stopped = []
+
+    def fail_run(variant, ctx):
+        raise RuntimeError("scenario failed")
+
+    scenario = SimpleNamespace(
+        VARIANTS=("failing_variant",),
+        LABEL="benign",
+        run=fail_run,
+    )
+    original_import = run_lab.importlib.import_module
+
+    class FakeTarget:
+        def __init__(self, cfg, log_path):
+            pass
+
+        def start(self):
+            pass
+
+        def stop(self):
+            stopped.append(True)
+
+    monkeypatch.setattr(run_lab, "MODULES", {"S0_BENIGN": "test_failing_scenario"})
+    monkeypatch.setattr(run_lab, "TargetLab", FakeTarget)
+    monkeypatch.setattr(run_lab.isolation, "check", lambda *args, **kwargs: {"all_passed": True, "checks": []})
+    monkeypatch.setattr(
+        run_lab.importlib,
+        "import_module",
+        lambda name: scenario if name == "test_failing_scenario" else original_import(name),
+    )
+    with pytest.raises(RuntimeError, match="scenario failed"):
+        run_lab.main([
+            "--session", "failure",
+            "--scenario", "S0_BENIGN",
+            "--reps", "1",
+            "--capture-mode", "log-only",
+            "--approved-by", "pytest",
+            "--raw-root", str(tmp_path / "raw"),
+            "--truth-root", str(tmp_path / "truth"),
+        ])
+    assert stopped == [True]
+
+
 def test_live_isolation_with_target_running(tmp_path):
     cfg = load_config()
     t = TargetLab(cfg, tmp_path / "app.log")

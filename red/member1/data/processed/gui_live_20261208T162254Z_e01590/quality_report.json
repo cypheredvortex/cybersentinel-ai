@@ -1,0 +1,177 @@
+{
+  "passed": false,
+  "issues": [
+    "packet capture unavailable",
+    "154 unlabeled events",
+    "event label coverage mismatch"
+  ],
+  "events": 595,
+  "independent_runs": 60,
+  "runs_per_class": {
+    "benign": 20,
+    "reconnaissance": 20,
+    "failed_authentication": 20
+  },
+  "events_per_class": {
+    "failed_authentication": 285,
+    "benign": 145,
+    "reconnaissance": 11
+  },
+  "runs_per_variant": {
+    "web_browsing": 5,
+    "valid_login_session": 5,
+    "mixed_routine": 5,
+    "health_check": 5,
+    "narrow_sweep": 5,
+    "wide_random": 5,
+    "slow_sweep": 5,
+    "service_probe": 5,
+    "single_account_repeat": 5,
+    "multi_account_spray": 5,
+    "slow_failed": 5,
+    "connect_and_drop": 5
+  },
+  "feature_count": 10,
+  "missing_values": {
+    "event_id": 0,
+    "timestamp_utc": 0,
+    "source_address": 0,
+    "destination_address": 0,
+    "source_port": 0,
+    "destination_port": 0,
+    "protocol": 0,
+    "event_type": 0,
+    "connection_state": 595,
+    "service": 0,
+    "duration": 595,
+    "packet_count": 595,
+    "byte_count": 595,
+    "auth_result": 310,
+    "http_status": 145,
+    "collection_source": 0,
+    "is_duplicate": 0,
+    "duplicate_of": 595
+  },
+  "duplicates": 0,
+  "quarantined_records": 0,
+  "capture_completeness": {
+    "expected_flows_from_client_attempts": 3995,
+    "observed_flows": 0,
+    "missing_flows": null,
+    "kernel_packet_drops": null,
+    "complete": false,
+    "capture_mode": "log-only",
+    "limitation": "Packet capture was unavailable; only simulator application events were normalized."
+  },
+  "ground_truth_coverage": {
+    "labeled_events": 441,
+    "unlabeled_events": 154
+  },
+  "leakage_findings": [],
+  "run_summary_feature_variability": {
+    "n_flows": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "unique": 1
+    },
+    "n_distinct_dst_ports": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "unique": 1
+    },
+    "n_rejected_flows": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "unique": 1
+    },
+    "total_payload_bytes": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "unique": 1
+    },
+    "n_auth_attempts": {
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "unique": 6
+    },
+    "n_auth_failures": {
+      "minimum": 0.0,
+      "maximum": 24.0,
+      "unique": 5
+    },
+    "n_auth_successes": {
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unique": 2
+    },
+    "n_http_errors": {
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unique": 4
+    },
+    "observed_span_s": {
+      "minimum": 0.001,
+      "maximum": 4.66,
+      "unique": 41
+    },
+    "flows_per_second": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "unique": 1
+    }
+  },
+  "split_specification": {
+    "method": "StratifiedGroupKFold or GroupKFold",
+    "group_column": "run_id",
+    "never_split": [
+      "run_id"
+    ],
+    "required_holdout": "entire runs; optional unseen-variant holdout"
+  },
+  "baseline_run_level_experiment": {
+    "executed": true,
+    "method": "StratifiedGroupKFold, 5 folds when possible",
+    "labels": [
+      "benign",
+      "failed_authentication",
+      "reconnaissance"
+    ],
+    "precision": {
+      "benign": 1.0,
+      "failed_authentication": 1.0,
+      "reconnaissance": 0.9523809523809523
+    },
+    "recall": {
+      "benign": 0.95,
+      "failed_authentication": 1.0,
+      "reconnaissance": 1.0
+    },
+    "f1": {
+      "benign": 0.9743589743589743,
+      "failed_authentication": 1.0,
+      "reconnaissance": 0.975609756097561
+    },
+    "support": {
+      "benign": 20,
+      "failed_authentication": 20,
+      "reconnaissance": 20
+    },
+    "confusion_matrix": [
+      [
+        19,
+        0,
+        1
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        20
+      ]
+    ]
+  }
+}

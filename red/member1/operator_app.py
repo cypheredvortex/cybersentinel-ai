@@ -41,6 +41,7 @@ SCENARIOS = {
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{1,100}$")
 TASKS = {}
 TASK_LOCK = threading.Lock()
+LIVE_RUN_TIMEOUT_SECONDS = 1800
 
 
 def read_json(path, default=None):
@@ -56,6 +57,19 @@ def rows(path):
             return list(csv.DictReader(f))
     except OSError:
         return []
+
+
+def readiness_blockers(checks):
+    service_checks = [
+        check for check in checks
+        if check["check"].startswith("service_") and check["check"].endswith("_reachable_on_loopback")
+    ]
+    failed = [
+        check for check in checks
+        if check.get("required", True) and not check["passed"] and check not in service_checks
+    ]
+    occupied = [check for check in service_checks if check["passed"]]
+    return failed, occupied
 
 
 def sessions():
@@ -88,11 +102,13 @@ def sessions():
                     minute = int(stamp[14:16])
                     bucket = stamp[:14] + f"{minute // 10 * 10:02d}Z"
                     time_distribution[bucket] = time_distribution.get(bucket, 0) + 1
-            found.append({"id": p.name, "kind": method, "path": p, "events": len(ev),
+            run_stamp = re.match(r"^gui_(?:replay|live)_(\d{8}T\d{6}Z)", p.name)
+            sort_date = (run_stamp.group(1) if run_stamp else
+                         metadata.get("started_utc") or card.get("generation_date_utc", ""))
+            found.append({"id": p.name, "kind": method, "capture_mode": metadata.get("capture_mode", "pcap" if (RAW / p.name / "capture.pcap").is_file() else None), "path": p, "events": len(ev),
                           "runs": len(labels), "date": card.get("generation_date_utc", ""),
                           "quality": quality.get("passed"), "card": card, "report": quality,
-                          "time_distribution": time_distribution,
-                          "sort_date": metadata.get("started_utc") or card.get("generation_date_utc", "")})
+                          "time_distribution": time_distribution, "sort_date": sort_date})
     return sorted(found, key=lambda s: (s["sort_date"], s["id"]), reverse=True)
 
 
@@ -113,7 +129,7 @@ def lab_info():
     cfg = load_config()
     try:
         from lab.scripts.isolation import check
-        result = check(cfg)
+        result = check(cfg, capture_required=False)
         checks = result.get("checks", [])
     except Exception as exc:
         checks = [{"check": "environment validation", "passed": False, "detail": str(exc)}]
@@ -126,7 +142,7 @@ def lab_info():
             reachable = False
         finally:
             client.close()
-        checks.append({"check": f"service_{name}_reachable_on_loopback", "passed": reachable,
+        checks.append({"check": f"service_{name}_reachable_on_loopback", "passed": reachable, "required": False,
                        "detail": f"{cfg['target_address']}:{service['port']} {'reachable' if reachable else 'not listening'}"})
     for name, path in (("raw_directory", RAW), ("ground_truth_directory", TRUTH), ("processed_directory", PROCESSED)):
         ok = path.is_dir() and os.access(path, os.R_OK | os.W_OK)
@@ -134,11 +150,19 @@ def lab_info():
                        "detail": f"{path.relative_to(ROOT)} {'read/write available' if ok else 'missing or not writable'}"})
     capture_ready = sys.platform.startswith("linux") and any(
         c["check"] == "packet_capture_available" and c["passed"] for c in checks)
+    for item in checks:
+        if item["check"] == "packet_capture_available":
+            item["required"] = False
+            if not item["passed"]:
+                item["detail"] = item["detail"].replace("use replay of data/samples instead", "log-only simulator execution remains available")
+    execution_mode = "pcap" if capture_ready else "log-only"
+    failed, occupied = readiness_blockers(checks)
     return {"config": cfg, "checks": checks,
-            "all_passed": all(x["passed"] for x in checks),
-            "live_supported": sys.platform.startswith("linux"),
+            "all_passed": not failed and not occupied,
+            "live_supported": True,
             "capture_available": hasattr(socket, "AF_PACKET"),
             "capture_ready": capture_ready,
+            "execution_mode": execution_mode,
             "python": sys.version.split()[0],
             "sources": ["loopback packet capture (AF_PACKET; Linux only)", "target application JSONL", "committed replay artifacts"]}
 
@@ -266,12 +290,21 @@ def run_replay(task_id):
     raw_src, gt_src = DATA / "samples" / "raw" / "session_sample", DATA / "samples" / "ground_truth" / "session_sample"
     raw_dst, gt_dst = RAW / name, TRUTH / name
     with TASK_LOCK:
-        TASKS[task_id].update(status="running", stage="Copying immutable replay inputs", experiment=name)
+        TASKS[task_id].update(status="running", stage="Copying immutable replay inputs", experiment=name, method="trace replay")
     try:
         raw_dst.mkdir(parents=True, exist_ok=False)
         shutil.copytree(gt_src, gt_dst, dirs_exist_ok=False)
         for source in raw_src.iterdir():
             if source.is_file(): shutil.copy2(source, raw_dst / source.name)
+        metadata_path = raw_dst / "session_meta.json"
+        replay_meta = read_json(metadata_path, {}) or {}
+        source_capture_method = replay_meta.get("capture_method", "not recorded")
+        replay_started = dt.datetime.now(dt.timezone.utc).isoformat()
+        replay_meta.update({"started_utc": replay_started, "replay_started_utc": replay_started,
+                            "operation_method": "trace replay", "source_session": "session_sample",
+                            "source_capture_method": source_capture_method, "traffic_generated": False,
+                            "capture_method": "replay of committed PCAP and application log; no new capture taken"})
+        metadata_path.write_text(json.dumps(replay_meta, indent=2), encoding="utf-8")
         with TASK_LOCK: TASKS[task_id].update(stage="Existing pipeline: parse → normalize → label → validate")
         from collection.normalization.pipeline import run
         card = run(name)
@@ -282,61 +315,128 @@ def run_replay(task_id):
 
 def run_live(task_id, scenario, operator):
     name = "gui_live_" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:6]
+    from lab.scripts.run_lab import build_plan
+    ordered = scenario is None
+    planned = build_plan(1337, 5 if ordered else 1, scenario, ordered_scenarios=ordered)
+    order = list(SCENARIOS) if ordered else [scenario]
+    scenario_progress = []
+    for sid in order:
+        total = sum(item["scenario_id"] == sid for item in planned)
+        scenario_progress.append({"id": sid, "name": SCENARIOS[sid]["name"],
+                                  "runs_planned": total, "runs_completed": 0, "status": "waiting"})
     with TASK_LOCK:
-        TASKS[task_id].update(status="running", stage="Checking live-capture capability and loopback isolation", experiment=name)
+        TASKS[task_id].update(status="running", stage="Checking simulator readiness and loopback isolation", experiment=name,
+                              method="controlled execution", capture_mode=None, scenario=scenario, operator=operator,
+                              runs_completed=0, runs_planned=len(planned), scenario_progress=scenario_progress)
     try:
         if scenario is not None and scenario not in SCENARIOS:
             raise ValueError("Scenario is not in the approved Member 1 catalogue.")
-        if not sys.platform.startswith("linux") or not hasattr(socket, "AF_PACKET"):
-            raise RuntimeError("Live collection requires Linux AF_PACKET. Use the verified trace replay on this host.")
+        readiness = lab_info()
+        capture_mode = readiness["execution_mode"]
         from lab.scripts.isolation import check
-        preflight = check()
+        preflight = check(capture_required=capture_mode == "pcap")
         if not preflight.get("all_passed"):
             raise RuntimeError("Live isolation preflight failed: " + json.dumps(preflight.get("checks", [])))
-        readiness = lab_info()
-        failed_dirs = [x for x in readiness["checks"] if x["check"].endswith("_directory_read_write") and not x["passed"]]
-        occupied = [x for x in readiness["checks"] if x["check"].startswith("service_") and x["passed"]]
-        if failed_dirs or occupied:
-            raise RuntimeError("Live readiness check failed: " + json.dumps(failed_dirs + occupied))
+        failed, occupied = readiness_blockers(readiness["checks"])
+        if failed or occupied:
+            raise RuntimeError("Live readiness check failed: " + json.dumps(failed + occupied))
+        sleep_scale = 0.1 if ordered else 1.0
         with TASK_LOCK:
-            TASKS[task_id].update(stage=f"Running approved {scenario or 'full scenario catalogue'} on the loopback simulator")
+            TASKS[task_id].update(
+                stage=f"Running approved {scenario or 'full scenario catalogue'} on the loopback simulator ({capture_mode})",
+                capture_mode=capture_mode, sleep_scale=sleep_scale)
         command = [sys.executable, "-m", "lab.scripts.run_lab", "--session", name]
         if scenario:
             command.extend(["--scenario", scenario])
         command.extend(["--reps", "1" if scenario else "5", "--seed", "1337", "--approved-by", operator])
+        command.extend(["--capture-mode", capture_mode])
+        if ordered:
+            command.extend(["--ordered-scenarios", "--sleep-scale", str(sleep_scale)])
         process = subprocess.Popen(command, cwd=ROOT, text=True, encoding="utf-8", errors="replace",
                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=1)
-        watchdog = threading.Timer(300, process.kill)
+        watchdog_expired = threading.Event()
+
+        def stop_timed_out_process():
+            watchdog_expired.set()
+            process.kill()
+
+        watchdog = threading.Timer(LIVE_RUN_TIMEOUT_SECONDS, stop_timed_out_process)
         output_lines = []
         watchdog.start()
         try:
             for line in process.stdout:
                 output_lines.append(line)
+                started = re.search(r"RUN_STARTED (\d+)/(\d+) (.+)", line)
+                if started:
+                    scenario_id, variant = started.group(3).split("/", 1)
+                    with TASK_LOCK:
+                        stages = TASKS[task_id].get("scenario_progress", [])
+                        active = False
+                        for stage in stages:
+                            if stage["id"] == scenario_id:
+                                stage["status"] = "running"
+                                active = True
+                            elif not active and stage["status"] != "complete":
+                                stage["status"] = "complete"
+                                stage["runs_completed"] = stage["runs_planned"]
+                        TASKS[task_id].update(
+                            stage=f"Running {SCENARIOS.get(scenario_id, {}).get('name', scenario_id)} / {variant}",
+                            active_scenario=scenario_id, scenario_progress=stages)
                 progress = re.search(r"RUN_PROGRESS (\d+)/(\d+) (.+)", line)
                 if progress:
+                    completed, total = int(progress.group(1)), int(progress.group(2))
+                    scenario_id, variant = progress.group(3).split("/", 1)
                     with TASK_LOCK:
-                        TASKS[task_id].update(stage=f"Scenario runs {progress.group(1)}/{progress.group(2)} · {progress.group(3)}",
-                                              runs_completed=int(progress.group(1)), runs_planned=int(progress.group(2)))
+                        stages = TASKS[task_id].get("scenario_progress", [])
+                        active = False
+                        for stage in stages:
+                            if stage["id"] == scenario_id:
+                                stage["status"] = "running"
+                                stage["runs_completed"] += 1
+                                active = True
+                            elif not active and stage["status"] != "complete":
+                                stage["status"] = "complete"
+                                stage["runs_completed"] = stage["runs_planned"]
+                        TASKS[task_id].update(
+                            stage=f"Run {completed}/{total} - {SCENARIOS.get(scenario_id, {}).get('name', scenario_id)} / {variant}",
+                            active_scenario=scenario_id, runs_completed=completed,
+                            runs_planned=total, scenario_progress=stages)
             return_code = process.wait()
         finally:
             watchdog.cancel()
         output_text = "".join(output_lines)
+        if watchdog_expired.is_set():
+            raise TimeoutError("Live run exceeded the 30-minute safety timeout; the orchestrator was stopped.")
         if return_code != 0:
             detail = (output_text or f"orchestrator exit code {return_code}").strip()
             raise RuntimeError(detail[-4000:])
         with TASK_LOCK:
-            TASKS[task_id].update(stage="Processing captured evidence through the existing pipeline")
+            stages = TASKS[task_id].get("scenario_progress", [])
+            for stage in stages:
+                stage.update(status="complete", runs_completed=stage["runs_planned"])
+            TASKS[task_id].update(stage="Processing captured evidence through the existing pipeline",
+                                  scenario_progress=stages)
         from collection.normalization.pipeline import run
         card = run(name)
         with TASK_LOCK:
-            TASKS[task_id].update(status="complete", stage="Controlled collection and processing complete",
-                                  card=card, method="controlled execution", operator=operator,
+            stages = TASKS[task_id].get("scenario_progress", [])
+            for stage in stages:
+                stage.update(status="complete", runs_completed=stage["runs_planned"])
+            TASKS[task_id].update(status="complete", stage="Controlled local simulation and processing complete",
+                                  runs_completed=len(planned), runs_planned=len(planned),
+                                  scenario_progress=stages, card=card, method="controlled execution", capture_mode=capture_mode, operator=operator,
                                   scenario=scenario, output=output_text[-4000:])
     except Exception as exc:
         with TASK_LOCK:
+            stages = TASKS[task_id].get("scenario_progress", [])
+            for stage in stages:
+                if stage["status"] == "running":
+                    stage["status"] = "error"
+                elif stage["status"] == "waiting":
+                    stage["status"] = "skipped"
             TASKS[task_id].update(status="error", stage="Controlled execution stopped",
-                                  error=f"{type(exc).__name__}: {exc}", method="controlled execution",
-                scenario=scenario)
+                                  scenario_progress=stages, error=f"{type(exc).__name__}: {exc}",
+                                  method="controlled execution", scenario=scenario)
 
 
 def export_session(name, kind):
@@ -435,7 +535,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if path == "/api/validate": self.send_json(lab_info())
             elif path == "/api/replay":
                 tid = uuid.uuid4().hex[:12]
-                with TASK_LOCK: TASKS[tid] = {"status": "queued", "stage": "Waiting", "experiment": None}
+                with TASK_LOCK: TASKS[tid] = {"status": "queued", "stage": "Waiting", "experiment": None, "method": "trace replay"}
                 threading.Thread(target=run_replay, args=(tid,), daemon=True).start()
                 self.send_json({"task_id": tid}, 202)
             elif path == "/api/live":
@@ -445,10 +545,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     raise ValueError("Select one of the approved Member 1 scenarios or the full approved plan.")
                 if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._'()-]{0,79}", operator):
                     raise ValueError("Enter an operator name (1–80 letters, numbers, spaces or . _ ' ( ) -).")
-                if not sys.platform.startswith("linux") or not hasattr(socket, "AF_PACKET"):
-                    raise ValueError("Live collection is unavailable here; run the verified trace replay.")
+                readiness = lab_info()
+                failed, busy = readiness_blockers(readiness["checks"])
+                if failed or busy:
+                    raise ValueError("Live simulator readiness failed: " + json.dumps(failed + busy))
                 tid = uuid.uuid4().hex[:12]
-                with TASK_LOCK: TASKS[tid] = {"status": "queued", "stage": "Waiting", "experiment": None}
+                with TASK_LOCK: TASKS[tid] = {"status": "queued", "stage": "Waiting", "experiment": None, "method": "controlled execution", "capture_mode": readiness["execution_mode"], "scenario": scenario, "operator": operator}
                 threading.Thread(target=run_live, args=(tid, scenario, operator), daemon=True).start()
                 self.send_json({"task_id": tid}, 202)
             elif path == "/api/export":

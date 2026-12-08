@@ -1,0 +1,276 @@
+{
+  "dataset_version": "1.0.0+gui_live_20261208T164540Z_04bea3",
+  "schema_version": "1.0.0",
+  "generation_date_utc": "2026-12-08",
+  "scenario_source": "Scenarios S0_BENIGN, S1_RECON, S2_FAILED_AUTH executed in the loopback lab (see lab/ and scenarios/)",
+  "collection_method": "log-only: fresh local simulator application JSONL; packet capture unavailable",
+  "events_total": 442,
+  "events_non_duplicate": 442,
+  "duplicates_flagged": 0,
+  "quarantined_records": 0,
+  "pcap_stats": {
+    "packets": 0,
+    "packet_problems": 0,
+    "skipped_non_tcp": 0,
+    "orphan_packets": 0,
+    "capture_available": false
+  },
+  "capture_completeness": {
+    "expected_flows_from_client_attempts": 3995,
+    "observed_flows": 0,
+    "missing_flows": null,
+    "kernel_packet_drops": null,
+    "complete": false,
+    "capture_mode": "log-only",
+    "limitation": "Packet capture was unavailable; only simulator application events were normalized."
+  },
+  "unlabeled_events": 1,
+  "events_by_type": {
+    "auth_attempt": 260,
+    "http_request": 182
+  },
+  "feature_list": [
+    "destination_port",
+    "protocol",
+    "event_type",
+    "connection_state",
+    "service",
+    "duration",
+    "packet_count",
+    "byte_count",
+    "auth_result",
+    "http_status"
+  ],
+  "missing_values_per_field": {
+    "event_id": 0,
+    "timestamp_utc": 0,
+    "source_address": 0,
+    "destination_address": 0,
+    "source_port": 0,
+    "destination_port": 0,
+    "protocol": 0,
+    "event_type": 0,
+    "connection_state": 442,
+    "service": 0,
+    "duration": 442,
+    "packet_count": 442,
+    "byte_count": 442,
+    "auth_result": 182,
+    "http_status": 130,
+    "collection_source": 0,
+    "is_duplicate": 0,
+    "duplicate_of": 442
+  },
+  "missing_value_note": "Nulls are structural: flow-only fields are null for application events and vice versa; see data dictionary.",
+  "class_distribution_events": {
+    "failed_authentication": 285,
+    "benign": 145,
+    "reconnaissance": 11
+  },
+  "class_distribution_runs": {
+    "benign": 20,
+    "reconnaissance": 20,
+    "failed_authentication": 20
+  },
+  "variant_distribution_runs": {
+    "web_browsing": 5,
+    "valid_login_session": 5,
+    "mixed_routine": 5,
+    "health_check": 5,
+    "narrow_sweep": 5,
+    "wide_random": 5,
+    "slow_sweep": 5,
+    "service_probe": 5,
+    "single_account_repeat": 5,
+    "multi_account_spray": 5,
+    "slow_failed": 5,
+    "connect_and_drop": 5
+  },
+  "run_summaries_rows": 60,
+  "known_limitations": [
+    "Synthetic loopback traffic from a Python simulator; not representative of real enterprise traffic.",
+    "Software timestamps from a user-space capture; ordering accurate to ~ms, not NIC-level.",
+    "Loopback has no packet loss, latency, MTU effects, or middleboxes.",
+    "Single target, single client address (127.0.0.1): address fields carry no signal.",
+    "destination_address of application events is the configured listen address.",
+    "Payloads are not stored; packet headers truncated to 80 bytes."
+  ],
+  "quality_report": {
+    "passed": false,
+    "issues": [
+      "packet capture unavailable",
+      "1 unlabeled events",
+      "event label coverage mismatch"
+    ],
+    "events": 442,
+    "independent_runs": 60,
+    "runs_per_class": {
+      "benign": 20,
+      "reconnaissance": 20,
+      "failed_authentication": 20
+    },
+    "events_per_class": {
+      "failed_authentication": 285,
+      "benign": 145,
+      "reconnaissance": 11
+    },
+    "runs_per_variant": {
+      "web_browsing": 5,
+      "valid_login_session": 5,
+      "mixed_routine": 5,
+      "health_check": 5,
+      "narrow_sweep": 5,
+      "wide_random": 5,
+      "slow_sweep": 5,
+      "service_probe": 5,
+      "single_account_repeat": 5,
+      "multi_account_spray": 5,
+      "slow_failed": 5,
+      "connect_and_drop": 5
+    },
+    "feature_count": 10,
+    "missing_values": {
+      "event_id": 0,
+      "timestamp_utc": 0,
+      "source_address": 0,
+      "destination_address": 0,
+      "source_port": 0,
+      "destination_port": 0,
+      "protocol": 0,
+      "event_type": 0,
+      "connection_state": 442,
+      "service": 0,
+      "duration": 442,
+      "packet_count": 442,
+      "byte_count": 442,
+      "auth_result": 182,
+      "http_status": 130,
+      "collection_source": 0,
+      "is_duplicate": 0,
+      "duplicate_of": 442
+    },
+    "duplicates": 0,
+    "quarantined_records": 0,
+    "capture_completeness": {
+      "expected_flows_from_client_attempts": 3995,
+      "observed_flows": 0,
+      "missing_flows": null,
+      "kernel_packet_drops": null,
+      "complete": false,
+      "capture_mode": "log-only",
+      "limitation": "Packet capture was unavailable; only simulator application events were normalized."
+    },
+    "ground_truth_coverage": {
+      "labeled_events": 441,
+      "unlabeled_events": 1
+    },
+    "leakage_findings": [],
+    "run_summary_feature_variability": {
+      "n_flows": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "unique": 1
+      },
+      "n_distinct_dst_ports": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "unique": 1
+      },
+      "n_rejected_flows": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "unique": 1
+      },
+      "total_payload_bytes": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "unique": 1
+      },
+      "n_auth_attempts": {
+        "minimum": 0.0,
+        "maximum": 24.0,
+        "unique": 6
+      },
+      "n_auth_failures": {
+        "minimum": 0.0,
+        "maximum": 24.0,
+        "unique": 5
+      },
+      "n_auth_successes": {
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unique": 2
+      },
+      "n_http_errors": {
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unique": 4
+      },
+      "observed_span_s": {
+        "minimum": 0.001,
+        "maximum": 0.718,
+        "unique": 38
+      },
+      "flows_per_second": {
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "unique": 1
+      }
+    },
+    "split_specification": {
+      "method": "StratifiedGroupKFold or GroupKFold",
+      "group_column": "run_id",
+      "never_split": [
+        "run_id"
+      ],
+      "required_holdout": "entire runs; optional unseen-variant holdout"
+    },
+    "baseline_run_level_experiment": {
+      "executed": true,
+      "method": "StratifiedGroupKFold, 5 folds when possible",
+      "labels": [
+        "benign",
+        "failed_authentication",
+        "reconnaissance"
+      ],
+      "precision": {
+        "benign": 1.0,
+        "failed_authentication": 1.0,
+        "reconnaissance": 1.0
+      },
+      "recall": {
+        "benign": 1.0,
+        "failed_authentication": 1.0,
+        "reconnaissance": 1.0
+      },
+      "f1": {
+        "benign": 1.0,
+        "failed_authentication": 1.0,
+        "reconnaissance": 1.0
+      },
+      "support": {
+        "benign": 20,
+        "failed_authentication": 20,
+        "reconnaissance": 20
+      },
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          20
+        ]
+      ]
+    }
+  },
+  "quality_gate_passed": false
+}
