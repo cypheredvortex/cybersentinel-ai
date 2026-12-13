@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111625">
+  <title>Evidence &amp; export | CyberSentinel AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/evidence.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><strong>CyberSentinel<span> AI</span></strong><small>Lab observability</small></div></div>
+    <nav aria-label="Dashboard">
+      <a href="{{ url_for('index') }}#overview"><span aria-hidden="true">▦</span> Overview</a>
+      <a href="{{ url_for('index') }}#runs"><span aria-hidden="true">☷</span> Run history</a>
+      <a href="{{ url_for('evidence_workspace') }}" aria-current="page"><span aria-hidden="true">▤</span> Evidence &amp; export</a>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Workspace <span class="crumb" aria-hidden="true">/</span> <strong>Evidence &amp; export</strong></span><span>Schema {{ schema }}</span></header>
+    <main id="main" class="evidence-workspace" tabindex="-1">
+      <div class="page-head"><div><h1>Evidence &amp; export</h1><p>Review archived collector logs and prepare the Member 2 handoff.</p></div></div>
+      <section class="card evidence-section handoff-panel" aria-labelledby="handoff-title">
+        <div class="section-head"><div><h2 id="handoff-title">Member 2 handoff</h2><p>Review data quality, record the validation in the audit trail, then download a verified ZIP with source logs, normalized events, analytical records, and a checksum manifest.</p></div></div>
+        <div class="evidence-actions">
+          <a class="button" href="#quality-title">Review data quality</a>
+          <form method="post" action="{{ url_for('evidence_workspace') }}">{% if selection %}<input type="hidden" name="experiment" value="{{ selection }}">{% endif %}<button type="submit">Validate snapshot</button></form>
+          <form method="post" action="{{ url_for('evidence_export') }}" data-package><button class="primary" type="submit" {% if not quality.experiments %}disabled{% endif %}>Download handoff ZIP</button></form>
+        </div>
+        <p class="muted action-note" data-package-status role="status"></p>
+        {% if validation %}
+          <p class="operation-result" role="status"><strong>Validation recorded.</strong>
+            {{ validation.details.valid_events }} valid events, {{ validation.details.invalid_events }} invalid events,
+            and {{ validation.details.findings|default(0) }} findings at {{ validation.timestamp }}.</p>
+        {% endif %}
+        {% if not quality.experiments %}
+          <p class="muted action-note">The ZIP becomes available once a run has archived evidence. <a href="{{ url_for('index') }}#overview">Go to Overview</a></p>
+        {% else %}
+          <p class="muted action-note">Validation and export each read the latest archived logs when you select the action.</p>
+        {% endif %}
+      </section>
+      {% if quality.empty and quality.experiments %}<p class="notice">No valid normalized events. The ZIP can still include available source files and validation findings.</p>{% endif %}
+      {% set active_count = quality.in_progress_excluded|length %}
+      {% if active_count %}<p class="notice">{{ active_count }} in-progress {{ 'run' if active_count == 1 else 'runs' }} excluded from this snapshot.</p>{% endif %}
+      <section class="metric-grid" aria-label="Snapshot counts">
+        <article class="card metric"><h2>Experiments</h2><strong>{{ quality.experiments }}</strong><p>Archived source groups</p></article>
+        <article class="card metric"><h2>Valid events</h2><strong>{{ quality.valid_events }}</strong><p>Eligible for normalized export</p></article>
+        <article class="card metric"><h2>Invalid events</h2><strong>{{ quality.invalid_events }}</strong><p>Includes {{ quality.duplicate_events }} duplicate records</p></article>
+        <article class="card metric"><h2>Analytical records</h2><strong>{{ quality.analytical_records }}</strong><p>One row per eligible run</p></article>
+      </section>
+
+      <section class="card evidence-section" aria-labelledby="quality-title">
+        <div class="section-head"><div><h2 id="quality-title" tabindex="-1">Data quality</h2><p>Excluded records remain available in original evidence when readable.</p></div></div>
+        <details class="evidence-detail">
+          <summary>{{ quality.issues|length }} validation findings</summary>
+          {% if quality.issues %}<div class="table-wrap findings" tabindex="0" role="region" aria-label="Validation findings"><table>
+            <thead><tr><th scope="col">Experiment</th><th scope="col">Source reference</th><th scope="col">Reason</th></tr></thead><tbody>
+              {% for issue in quality.issues %}<tr><td>{{ issue.experiment_id }}</td><td class="mono">{{ issue.reference or 'Unavailable' }}</td><td>{{ issue.reason }}</td></tr>{% endfor %}
+            </tbody></table></div>{% else %}<p class="muted">No record validation findings.</p>{% endif %}
+        </details>
+        <details class="evidence-detail"><summary>{{ quality.excluded_experiments|length }} analytical exclusions</summary>
+          <ul>{% for item in quality.excluded_experiments %}<li><span class="mono">{{ item.experiment_id }}</span> · {{ item.reason }}</li>{% else %}<li>No analytical exclusions.</li>{% endfor %}</ul>
+        </details>
+        <details class="evidence-detail"><summary>Missing fields</summary>
+          <ul>{% for field, count in quality.missing_values.items() %}<li><span class="mono">{{ field }}</span> · {{ count }}</li>{% else %}<li>No missing fields counted.</li>{% endfor %}</ul>
+        </details>
+      </section>
+
+      <section class="card evidence-section" aria-labelledby="evidence-title">
+        <div class="section-head"><div><h2 id="evidence-title" tabindex="-1">Evidence explorer</h2><p>Open an experiment for observations, original files, and SHA-256 fingerprints.</p></div><a href="{{ url_for('index') }}#runs">Browse run history</a></div>
+        {% if selection and selection not in reports %}<p class="notice">Evidence for {{ selection }} is unavailable in this snapshot. Refresh after the run has finished archiving.</p>{% endif %}
+        <div class="table-filters evidence-filter" id="evidence-filter" hidden>
+          <label>Find an experiment<input type="search" id="experiment-search" placeholder="Run ID or scenario"></label>
+          <p id="experiment-count" class="muted" role="status"></p>
+        </div>
+        {% for id, report in reports.items() %}
+          {% set scenario_name = scenarios[report.scenario_id].name if report.scenario_id else 'Unknown scenario' %}
+          <details class="evidence-detail" data-experiment="{{ id }}" data-scenario="{{ scenario_name }}" {% if selection == id %}open{% endif %}>
+            <summary><span class="mono">{{ id }}</span><span>{{ scenario_name }}</span><span class="status-tag" data-status="{{ report.state }}">{{ {'observed': 'Observed', 'partial': 'Partial', 'unreadable': 'Unreadable', 'empty': 'Empty'}[report.state] }}</span><span>{{ report.valid_events }} of {{ report.observed_events }} events valid</span></summary>
+            <dl class="evidence-facts">
+              <div><dt>Scenario</dt><dd>{{ scenarios[report.scenario_id].name if report.scenario_id else 'Unavailable' }}</dd></div>
+              <div><dt>Observed destinations</dt><dd>{{ report.observed_destinations|join(', ') or 'Unavailable' }}</dd></div>
+              <div><dt>Observed destination ports</dt><dd>{{ report.observed_destination_ports|join(', ') or 'Unavailable' }}</dd></div>
+              <div><dt>First event (UTC)</dt><dd>{{ report.first_event_at or 'Unavailable' }}</dd></div>
+              <div><dt>Last event (UTC)</dt><dd>{{ report.last_event_at or 'Unavailable' }}</dd></div>
+              <div><dt>Outcomes</dt><dd>{{ report.success }} success · {{ report.failed }} failed · {{ report.timeout }} timeout</dd></div>
+              <div><dt>Execution result</dt><dd>{{ report.execution_outcome or 'Unavailable in collector evidence' }}</dd></div>
+              {% if report.approved_configuration %}
+                <div><dt>Approved target</dt><dd>{{ report.approved_configuration.target }}</dd></div>
+                <div><dt>Requested events</dt><dd>{{ report.requested_events }}</dd></div>
+                <div><dt>Started (UTC)</dt><dd>{{ report.started_at or 'Unconfirmed' }}</dd></div>
+                <div><dt>Ended (UTC)</dt><dd>{{ report.ended_at or 'Unconfirmed' }}</dd></div>
+              {% endif %}
+            </dl>
+            {% for file in report.evidence %}
+              {% set fmt = file.path.rsplit('.', 1)[-1] %}
+              <p class="fingerprint"><a href="{{ url_for('evidence_source', run_id=id, fmt=fmt) }}">Original {{ fmt|upper }}</a> <code>{{ file.sha256 }}</code></p>
+            {% else %}
+              <p class="muted">Source files could not be read.</p>
+            {% endfor %}
+            <div class="evidence-actions">
+              {% if report.state != 'unreadable' %}<a class="button" href="{{ url_for('index', run=id) }}#runs">Inspect recorded events</a>{% endif %}
+              <a class="button" href="{{ url_for('normalized_events', run_id=id) }}">Browse normalized events</a>
+              <a class="button" href="{{ url_for('evidence_report', run_id=id) }}">Download report</a>
+              <form method="post" action="{{ url_for('evidence_export') }}" data-package><input type="hidden" name="experiment_id" value="{{ id }}"><button type="submit">Download experiment ZIP</button></form>
+            </div>
+            <p class="muted action-note" data-package-status role="status"></p>
+          </details>
+        {% else %}<p class="empty">No archived experiments are available.</p>{% endfor %}
+      </section>
+
+      <section class="card evidence-section" aria-labelledby="dataset-title">
+        <details id="dataset-panel">
+          <summary><strong id="dataset-title">Feature dataset (CSV / JSON)</strong></summary>
+          <p class="muted action-note">Build a feature-only snapshot for Member 2. Each row represents one eligible run. Rebuild after new runs to include their data.</p>
+          <dl class="dataset-stats">
+            <div><dt>Rows</dt><dd id="dataset-rows">—</dd></div>
+            <div><dt>Last built (UTC)</dt><dd id="dataset-updated">—</dd></div>
+          </dl>
+          <p id="dataset-breakdown" class="muted action-note"></p>
+          <p id="dataset-status" class="muted action-note" role="status"></p>
+          <ul id="dataset-skipped" class="muted" hidden></ul>
+          <div class="evidence-actions">
+            <button type="button" id="dataset-rebuild" disabled>Build feature dataset</button>
+            <button type="button" data-dataset-format="csv" disabled>Download feature CSV</button>
+            <button type="button" data-dataset-format="json" disabled>Download feature JSON</button>
+          </div>
+        </details>
+      </section>
+
+      <section class="card evidence-section" aria-labelledby="catalog-title">
+        <div class="section-head"><div><h2 id="catalog-title">Scenario catalog</h2><p>Existing laboratory configuration · disposable IPv4 loopback services</p></div></div>
+        {% for id, spec in scenarios.items() %}
+          <details class="evidence-detail"><summary>{{ spec.name }} <span class="mono muted">{{ id }}</span></summary>
+            <dl class="evidence-facts">
+              <div><dt>Objective</dt><dd>{{ spec.objective }}</dd></div>
+              <div><dt>Hypothesis</dt><dd>{{ spec.hypothesis }}</dd></div>
+              <div><dt>Expected evidence</dt><dd>{{ spec.expected_observations }}</dd></div>
+              <div><dt>Target requirement</dt><dd>{{ spec.target_requirement }}</dd></div>
+              <div><dt>Collector</dt><dd>{{ spec.collector }}</dd></div>
+              <div><dt>Parameters</dt><dd>{{ spec.parameter }}</dd></div>
+              <div><dt>Restrictions</dt><dd>{{ spec.restriction }}</dd></div>
+              <div><dt>Limitations</dt><dd>{{ spec.limitations }}</dd></div>
+            </dl>
+          </details>
+        {% endfor %}
+      </section>
+
+      <section class="card evidence-section" id="audit-section" aria-labelledby="audit-title">
+        <div class="section-head"><div><h2 id="audit-title">Evidence audit trail</h2><p>Latest 20 execution, validation, and export entries.</p></div></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="audit-title"><table>
+          <thead><tr><th scope="col">Time (UTC)</th><th scope="col">Operation</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead>
+          <tbody>{% for entry in audit %}<tr><td class="mono">{{ entry.timestamp }}</td><td>{{ entry.operation }}</td><td>{{ entry.result }}</td><td><details><summary>View details</summary><pre>{{ entry.details|tojson(indent=2) }}</pre></details></td></tr>
+          {% else %}<tr><td colspan="4" class="empty">No evidence operations recorded.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

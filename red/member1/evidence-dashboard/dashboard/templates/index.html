@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181827">
+  <title>Run overview | CyberSentinel AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.png') }}" type="image/png">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Workspace">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◈</span><div><strong>CyberSentinel<span> AI</span></strong><small>Lab observability</small></div></div>
+    <nav aria-label="Dashboard">
+      <a href="#overview" data-route="overview" aria-current="page"><span aria-hidden="true">▦</span> Overview</a>
+      <a href="#runs" data-route="runs"><span aria-hidden="true">☷</span> Run history</a>
+      <a href="{{ url_for('evidence_workspace') }}"><span aria-hidden="true">▤</span> Evidence &amp; export</a>
+    </nav>
+    <div class="sidebar-foot"><i aria-hidden="true"></i><div><strong>Isolated lab</strong><small>127.0.0.1 only · human-launched</small></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><span>Workspace <span class="crumb" aria-hidden="true">/</span> <strong id="breadcrumb">Overview</strong></span>
+      <div class="top-actions"><span id="connection" class="connection" role="status">Connecting</span><button id="refresh" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="page-head"><div><h1 id="page-title">Run overview</h1><p id="page-description">Review recorded lab activity and inspect individual runs.</p></div><p id="updated" class="updated"></p></div>
+      <div class="notice" id="notice" role="status" hidden></div>
+      <section id="launch-panel" class="launch-grid" aria-label="Lab workflow">
+        <form class="card launch-card" id="launch-form" aria-labelledby="launch-title">
+          <div class="section-head"><div><h2 id="launch-title">Launch a scenario</h2><p>Runs entirely against the lab's own disposable 127.0.0.1 targets.</p></div></div>
+          <div class="launch-fields">
+            <label>Scenario<select id="launch-scenario" aria-describedby="launch-description" required disabled></select></label>
+            <label>Requested events<input type="number" id="launch-n-events" min="1" max="500" required disabled></label>
+            <button type="submit" id="launch-submit" disabled>Review launch</button>
+          </div>
+          <p class="launch-description" id="launch-description">Loading scenarios…</p>
+          <div class="launch-live" id="launch-live" hidden>
+            <div class="launch-live-head"><span id="launch-live-status" role="status">Queued…</span><span id="launch-live-count" class="mono"></span></div>
+            <div class="progress" role="progressbar" aria-labelledby="launch-live-status" aria-valuemin="0" aria-valuemax="100" id="progress-bar"><div id="progress-fill"></div></div>
+            <ul id="launch-feed" class="launch-feed" aria-label="Most recent generated events"></ul>
+            <div id="launch-result" class="workflow-actions" hidden>
+              <button id="inspect-launched-run" type="button">Inspect this run</button>
+              <a id="launched-evidence" data-workspace="{{ url_for('evidence_workspace') }}" hidden>View its evidence</a>
+            </div>
+          </div>
+          <p class="launch-error" id="launch-error" role="alert" hidden></p>
+        </form>
+        <section class="card workflow-card" aria-labelledby="handoff-title">
+          <div class="section-head"><div><h2 id="handoff-title">Prepare the Member 2 handoff</h2><p>Review the recorded events, then check data quality and download the verified handoff ZIP.</p></div></div>
+          <div class="workflow-actions">
+            <a class="button" href="{{ url_for('evidence_workspace') }}">Open evidence workspace</a>
+          </div>
+        </section>
+      </section>
+      <section class="filters" aria-label="Run filters">
+        <label>Date range<select id="range"><option value="all">All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="custom">Custom dates</option></select></label>
+        <label id="start-label" hidden>From (UTC)<input type="date" id="start"></label>
+        <label id="end-label" hidden>Through (UTC)<input type="date" id="end"></label>
+        <label>Scenario<select id="scenario"><option value="">All scenarios</option></select></label>
+        <button id="clear" type="button" class="plain">Clear filters</button>
+      </section>
+      <p class="filter-error" id="filter-error" role="status" hidden></p>
+      <section id="overview-metrics" aria-label="Overview metrics">
+        <div class="metric-grid">
+          <article class="card metric"><div><h2>Runs</h2><span aria-hidden="true" class="icon lavender">▦</span></div><strong id="run-count">—</strong><p>Runs in the selected view</p></article>
+          <article class="card metric"><div><h2>Recorded events</h2><span aria-hidden="true" class="icon blue">≋</span></div><strong id="event-count">—</strong><p>Across readable event logs</p></article>
+          <article class="card metric"><div><h2>Failed events</h2><span aria-hidden="true" class="icon coral">!</span></div><strong id="failed-count">—</strong><p>Events with a failed outcome</p></article>
+          <article class="card metric"><div><h2>Failure rate</h2><span aria-hidden="true" class="icon green">%</span></div><strong id="failure-rate">—</strong><p>Failed events / recorded events</p></article>
+        </div>
+        <div class="chart-grid">
+          <section class="card chart-card" aria-labelledby="activity-title">
+            <div class="section-head"><div><h2 id="activity-title">Run activity</h2><p>Runs grouped by first event time (UTC)</p></div><span class="chart-key"><i></i> Runs</span></div>
+            <div id="activity" class="chart-body" aria-busy="true"><p class="empty">Loading activity…</p></div>
+          </section>
+          <section class="card chart-card" aria-labelledby="outcomes-title">
+            <div class="section-head"><div><h2 id="outcomes-title">Event outcomes</h2><p>Status distribution across selected runs</p></div></div>
+            <div id="outcomes" class="chart-body" aria-busy="true"><p class="empty">Loading outcomes…</p></div>
+          </section>
+        </div>
+      </section>
+      <section class="card run-list" aria-labelledby="table-title">
+        <div class="section-head table-head"><div><h2 id="table-title">Recent runs</h2><p id="table-description">Select a run to inspect its recorded events.</p></div><a class="button" id="all-runs" href="#runs">View run history <span aria-hidden="true">→</span></a></div>
+        <div class="table-filters" id="table-filters" hidden>
+          <label>Search runs<input type="search" id="search" placeholder="Run ID or scenario"></label>
+          <label>Status<select id="status"><option value="">All statuses</option></select></label>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-title">
+          <table><thead><tr><th scope="col">Run ID</th><th scope="col">Scenario</th><th scope="col">Status</th><th scope="col" data-column="time"><button type="button" class="sort" id="sort-time">First event (UTC)</button></th><th scope="col" class="numeric" data-column="count"><button type="button" class="sort" id="sort-count">Events</button></th><th scope="col"><span class="sr-only">Inspect run</span></th></tr></thead>
+          <tbody id="runs-body"><tr><td colspan="6" class="empty">Loading runs…</td></tr></tbody></table>
+        </div>
+        <footer class="pager"><span id="row-count" role="status"></span><div id="run-pagination" hidden><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div></footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="run-dialog" aria-labelledby="detail-title">
+    <div class="detail-head"><div><h2 id="detail-title">Run details</h2><p id="detail-id" class="mono"></p></div><form method="dialog"><button type="submit" aria-label="Close run details">Close</button></form></div>
+    <div class="detail-content">
+      <p id="detail-state" role="status"></p>
+      <div id="detail-data" hidden>
+        <div id="detail-summary" class="detail-summary"></div>
+        <div class="table-filters detail-filters">
+          <label>Search events<input type="search" id="event-search" placeholder="Type, endpoint or ID"></label>
+          <label>Outcome<select id="event-outcome"><option value="">All outcomes</option></select></label>
+          <div id="exports" class="export-actions" hidden><button type="button" data-export="csv">Download log CSV</button><button type="button" data-export="json">Download log JSON</button></div>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded events">
+          <table><thead><tr><th scope="col">Timestamp (UTC)</th><th scope="col">Event</th><th scope="col">Destination</th><th scope="col">Outcome</th><th scope="col" class="numeric">Duration</th><th scope="col"><span class="sr-only">Event fields</span></th></tr></thead><tbody id="event-body"></tbody></table>
+        </div>
+        <footer class="pager"><span id="event-count-label" role="status"></span><div><button type="button" id="event-prev">Previous</button><button type="button" id="event-next">Next</button></div></footer>
+      </div>
+      <div class="detail-links"><a id="detail-evidence" hidden>View evidence for this run</a></div>
+    </div>
+  </dialog>
+</body>
+</html>

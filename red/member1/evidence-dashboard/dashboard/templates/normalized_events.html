@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Normalized events | CyberSentinel AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="evidence-workspace">
+    <div class="page-head">
+      <div><h1>Normalized events</h1><p class="mono">{{ run_id }}</p></div>
+      <a class="button" href="{{ url_for('evidence_workspace', experiment=run_id) }}#evidence-title">Back to experiment evidence</a>
+    </div>
+    <section class="card evidence-section" aria-labelledby="events-title">
+      <div class="section-head"><div><h2 id="events-title">{{ total }} valid of {{ report.observed_events }} recorded events</h2><p>These rows passed archive-wide validation. Open an event to see its normalized fields and original source reference.</p></div></div>
+      {% for row in rows %}
+        <details class="evidence-detail">
+          <summary><time datetime="{{ row.timestamp }}">{{ row.timestamp }}</time> <span>{{ row.event_type|replace('_', ' ') }}</span> <span class="status-tag" data-status="{{ row.status }}">{{ row.status }}</span></summary>
+          <dl class="evidence-facts">
+            {% for field, meaning in fields.items() %}
+              <div><dt title="{{ meaning }}">{{ field }}</dt><dd>{{ row[field] if row[field] is not none else 'Unavailable' }}</dd></div>
+            {% endfor %}
+          </dl>
+        </details>
+      {% else %}
+        <p class="empty">No events passed validation for this experiment. Review the experiment report for findings.</p>
+      {% endfor %}
+      {% if last > 1 %}
+        <nav class="pager normalized-pagination" aria-label="Normalized event pages">
+          <span>Page {{ page }} of {{ last }}</span>
+          <div class="evidence-actions">
+            {% if page > 1 %}<a class="button" href="{{ url_for('normalized_events', run_id=run_id, page=page-1) }}">Previous</a>{% endif %}
+            {% if page < last %}<a class="button" href="{{ url_for('normalized_events', run_id=run_id, page=page+1) }}">Next</a>{% endif %}
+          </div>
+        </nav>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

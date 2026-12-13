@@ -12,6 +12,10 @@ CyberSentinel AI is an isolated cybersecurity laboratory for creating and docume
 
 This repository **does not train a recommendation model** and **does not execute recommended actions automatically**. It provides the controlled observations and labels needed to develop and evaluate such a model later.
 
+## Member 1 evidence dashboard
+
+The [Flask evidence dashboard](red/member1/evidence-dashboard/README.md) provides a browser workflow for the local lab, run history, evidence validation, and Member 2 exports. Run `python main.py` from that directory after installing its requirements. The included feature files are a saved snapshot. Collector logs and the audit database are created locally.
+
 ## What the project does
 
 The project follows this sequence:
